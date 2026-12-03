@@ -235,3 +235,16 @@ What I am not ready to equate with a complete account of intelligence is the rep
 Language keeps the question open. Much of human knowledge becomes available to others through explanations, arguments, and conversation. A model that learns to reason through language may develop abilities that deserve to be called understanding. Equally, convincing language can conceal a weak connection to the world it describes. The difference has to emerge in how the system handles objections, unfamiliar cases, and its own mistakes.
 
 As AI produces more answers, the work of deciding what those answers establish becomes more consequential. We will need both reliable ways to check results and explanations that make their assumptions and limits available for scrutiny. The challenge is to turn increasingly capable problem solving into knowledge that people can understand, question, and use.
+
+
+## Update — December 3, 2026
+
+Since writing this, I have been following the reports of AI-assisted breakthroughs in mathematics. They bring the distinction between finding a result and checking it into sharper focus.
+
+P versus NP asks whether every decision problem whose positive answers have efficiently checkable certificates can also be solved efficiently. Here, efficiency has a precise meaning: polynomial time in the size of the input. Checking a completed Sudoku grid is easy; finding a completion of a generalized grid can be much harder. The question is whether that difference reflects a fundamental computational barrier.
+
+In October, [OpenAI](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) and Anthropic reported algorithms for satisfiability that would refute the Exponential Time Hypothesis (ETH). The reported running times are subexponential, not polynomial. Even if the results withstand scrutiny, they do not establish P = NP. More recently, an [AI-assisted claimed proof of the Riemann hypothesis](https://apnews.com/article/4fe8b69a891f160f9e7f0c85af8c55c8) has raised another version of the question: what happens when a formal proof can be checked before its ideas are widely understood?
+
+My intuition remains that P is not equal to NP. That is a conjectural judgment, not a consequence of my chess experiments. Nor do I think these systems merely check answers: discovering a new algorithm or constructing a proof is genuine problem solving. What interests me is how much of that progress becomes possible when search is coupled to a precise verifier, and what remains difficult even after the verifier accepts the result.
+
+I explore these questions in a separate article, [Finding Is Not Checking: AI, P vs NP, and the Limits of Computation]({% post_url 2026-12-03-finding-is-not-checking %}).
