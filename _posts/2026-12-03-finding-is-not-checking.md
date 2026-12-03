@@ -20,7 +20,7 @@ This is not merely a question about the capabilities of today's AI models. It is
 
 ## A rather unusual autumn for mathematics
 
-- **October 25–26:** OpenAI published [The Exponential Time Hypothesis is False](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), and Anthropic reported a separate result. At the center of these claims is 3-SAT (three-literal Boolean satisfiability): given a collection of logical constraints, can we find an assignment that satisfies all of them? Both results claim subexponential algorithms for satisfiability, challenging ETH's proposed exponential-time barrier for 3-SAT. Because 3-SAT is NP-complete, the implications extend beyond logic puzzles to combinatorial optimization, including scheduling and resource allocation. A subexponential algorithm, however, does not establish P = NP. The results remain subject to scrutiny; [TechCrunch's October 27 report](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) describes the examination effort.
+- **October 25–26:** OpenAI published [The Exponential Time Hypothesis is False](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), and Anthropic reported a separate result. At the center of these claims is 3-SAT (three-literal Boolean satisfiability): given a collection of logical constraints, can we find an assignment that satisfies all of them? Both results claim deterministic subexponential algorithms for counting satisfying assignments of fixed-width Boolean formulas (a stronger task than deciding satisfiability), challenging ETH's proposed exponential-time barrier for 3-SAT. Because 3-SAT is NP-complete, the implications extend beyond logic puzzles to combinatorial optimization, including scheduling and resource allocation. A subexponential algorithm, however, does not establish P = NP. The results remain subject to scrutiny; [TechCrunch's October 27 report](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) describes the examination effort.
 - **November 20:** Levent Alpöge announced a claimed proof of the Riemann hypothesis developed with Claude. [Nature reported](https://www.nature.com/articles/d41586-026-03812-7) that a separate human-written proof claim appeared the same day. Independent formal checks of the AI-assisted proof subsequently passed, according to [this December 1 review](https://papex.org/blog/ai-math-claims-november-2026-what-was-checked).
 - **November 23–24:** Both labs reported results separating VP and VNP, algebraic analogues of P and NP. These concern arithmetic circuits, not the original Boolean P versus NP problem.
 - **Late November:** Rumors circulated about efficient integer factoring and other cryptanalytic breakthroughs. [Le Monde's December 1 reporting](https://www.lemonde.fr/en/science/article/2026/12/01/why-breakthroughs-in-ai-cryptography-spark-fears-over-the-security-of-banking-and-online-transactions_6792304_10.html) describes the concerns, but no public result I have seen establishes a practical break of modern RSA.
@@ -33,7 +33,7 @@ To understand what these developments would mean, it helps to unpack the underly
 
 P versus NP is a fundamental open problem in computer science. In its simplest form, it asks whether every decision problem for which a proposed yes answer can be checked efficiently can also be solved efficiently. The question is not whether computers can eventually find an answer, but how the computational effort grows as the problem gets larger.
 
-Imagine that I give you a hundred shopping vouchers, each with an integer value, and ask whether some subset adds up to exactly $1,501. If I hand you a proposed subset, you can add the numbers and check it. Finding that subset without a hint is a different task.
+Imagine that I give you a hundred shopping vouchers, each with a positive integer value, and ask whether some subset adds up to exactly $1,501. If I hand you a proposed subset, you can add the numbers and check it. Finding that subset without a hint is a different task.
 
 There are two choices for every voucher: include it or leave it out. That gives us 2¹⁰⁰ possible subsets. We need not enumerate all of them, and dynamic programming can be quite effective when the target amount is small. But its dependence on the numerical target is not necessarily polynomial in the number of bits needed to encode that target.
 
@@ -61,7 +61,7 @@ $$
 
 Setting x and y to true and z to false satisfies both clauses. Checking that assignment requires little work. For a large formula, finding an assignment may be much harder.
 
-This is the idea behind 3-SAT: a conjunction of clauses with three literals per clause. Its decision question is whether any assignment satisfies the formula.
+This is an instance of 3-SAT: a conjunction of clauses with three literals per clause. Its decision question is whether any assignment satisfies the formula.
 
 What makes 3-SAT important is not simply that it can be difficult. Every problem in NP can be transformed into an instance of 3-SAT in polynomial time. This is called a reduction. If we found a polynomial-time algorithm for 3-SAT, those transformations would give polynomial-time algorithms for every problem in NP.
 
@@ -75,7 +75,7 @@ The Exponential Time Hypothesis (ETH) is a conjecture about how much computation
 
 ETH says that 3-SAT cannot be solved in subexponential time in the number of variables. In standard notation, it rules out a running time of $2^{o(n)}$ up to polynomial input-size factors.
 
-[OpenAI's October 25 preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) claims to refute ETH. Its claimed running time for fixed clause width is polynomial in the formula size times $2^{n/(\\log n)^{1/2+o(1)}}$. This is the missing link between the October headlines and the speculation about P versus NP: an assumed exponential barrier may have fallen, but the proposed algorithm is still not polynomial. The reported results deserve careful scrutiny, including the correspondence between their formal statements and the conventional complexity-theoretic claim.
+[OpenAI's October 25 preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) claims to refute ETH. For a formula with n variables and m clauses and fixed clause width, its abstract claims an exact counting algorithm using polynomial space and running in time polynomial in n and m times $2^{n/(\\log n)^{1/2+o(1)}}$. This is the missing link between the October headlines and the speculation about P versus NP: an assumed exponential barrier may have fallen, but the proposed algorithm is still not polynomial. The reported results deserve careful scrutiny, including the correspondence between their formal statements and the conventional complexity-theoretic claim.
 
 ![Schematic comparison of polynomial, subexponential and exponential growth]({{ '/assets/images/complexity/growth.svg' | relative_url }})
 
@@ -123,11 +123,11 @@ $$
 
 The multiplication is straightforward. Recovering the two primes from their product is a different task. With sufficiently large, appropriately chosen primes, the best known classical factoring methods are computationally expensive.
 
-RSA exploits this asymmetry. The product is public, while knowing its prime factors allows one to reconstruct the private key from the public parameters.
+RSA exploits this asymmetry. The modulus and public exponent are public; knowing the prime factors allows one to reconstruct a corresponding private exponent. Factoring is sufficient to break RSA, although general RSA inversion is not known to be equivalent to factoring.
 
 But factoring is not known to be NP-complete. An efficient factoring algorithm would threaten RSA without establishing P = NP. Proving the Riemann hypothesis would not by itself give us such an algorithm either.
 
-Conversely, P = NP would imply polynomial-time methods for finding witnesses to efficiently verifiable relations, undermining the asymptotic assumptions behind conventional computational one-way functions, including those used in post-quantum cryptography. Practical consequences would still depend on the actual algorithms and their costs. Information-theoretic security is a separate matter.
+Conversely, P = NP would imply polynomial-time methods for finding witnesses to efficiently verifiable relations, undermining the asymptotic assumptions behind conventional computational one-way functions, including those used in post-quantum cryptography. Practical consequences would still depend on the actual algorithms and their costs. Information-theoretic security is a separate matter. Conversely, P ≠ NP alone would not guarantee cryptographic security: worst-case hardness is not the same as hardness on the instances generated by a cryptosystem.
 
 This is why I am cautious about treating a complexity-theory result as an immediate announcement that online banking is no longer secure.
 
@@ -179,11 +179,11 @@ The solver's task is not simply to evaluate the objective function. It must dete
 
 For example, if we already have a feasible schedule with cost 32 and can establish that every schedule in a branch costs at least 40, we can discard that branch. Different solvers combine different techniques to obtain good solutions and bounds.
 
-Now compare two candidate schedules. Assume surgeries A, B and G share a surgeon; C, D and H share another; and E and F share a third. Both schedules satisfy the simplified room and surgeon constraints.
+Now compare two candidate schedules. Assume surgeries A, B and G share a surgeon; C, D and H share another; and E and F share a third. Both schedules satisfy the simplified room and surgeon constraints, assuming equipment and staff are available and turnover time is ignored. The example compares internal gaps, not the full weighted objective.
 
 ![Two feasible schedules with different completion times and internal idle hours]({{ '/assets/images/complexity/optimization-schedules.svg' | relative_url }})
 
-Schedule B finishes an hour earlier and eliminates four hours of gaps between surgeries. Given a proposed schedule, checking its constraints and calculating its objective value are relatively straightforward. Finding the best schedule among all possible schedules is a different problem. Even establishing that a feasible schedule is globally optimal may require considerable additional computation. A solver may return a feasible incumbent and a bound rather than a proven optimum when its time limit expires.
+Schedule B finishes an hour earlier and eliminates four hours of gaps between surgeries (two in OR 1, one in OR 2, and one in OR 3). Given a proposed schedule, checking its constraints and calculating its objective value are relatively straightforward. Finding the best schedule among all possible schedules is a different problem. Even establishing that a feasible schedule is globally optimal may require considerable additional computation. A solver may return a feasible incumbent and a bound rather than a proven optimum when its time limit expires.
 
 This brings us back to SAT.
 
@@ -193,7 +193,7 @@ For suitably encoded combinatorial optimization problems with bounded integer ob
 
 ![Repeated satisfiability queries narrow the integer objective threshold to 32]({{ '/assets/images/complexity/optimization-sat.svg' | relative_url }})
 
-In this hypothetical example, a yes answer at 32 and a no answer at 31 establish the optimal integer cost. A satisfying assignment supplies a corresponding schedule. The no answer must be established by a correct decision procedure, not simply by a search timing out.
+These threshold queries are a separate hypothetical integer-cost example, not objective values computed from the two schedules above. A yes answer at 32 and a no answer at 31 establish the optimal integer cost. A satisfying assignment supplies a corresponding schedule. The no answer must be established by a correct decision procedure, not simply by a search timing out.
 
 This is not merely a theoretical connection. Google's [CP-SAT solver](https://developers.google.com/optimization/cp/cp_solver) already incorporates SAT-solving techniques into a broader constraint optimization framework.
 
