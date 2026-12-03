@@ -8,9 +8,15 @@ tags: [Blogs, Mathematics, AI]
 description: "An illustrated introduction to P versus NP, SAT, ETH, prime numbers, and AI-assisted mathematical discovery."
 ---
 
-Over the past few weeks, my feed has been full of rather extraordinary claims about AI and mathematics. First came reports that OpenAI and Anthropic had independently found algorithms that refute the Exponential Time Hypothesis. Then came a claimed proof of the Riemann hypothesis. By late November, people were speculating that P versus NP might be close to being solved, or that RSA and other cryptographic systems might already have been broken.
+In my [previous article on chess AI]({% post_url 2026-11-13-chess-ai-understanding %}), we explored the distinction between finding the right move and understanding why it is right. One of the central arguments was that AI is particularly powerful in domains where the quality of a solution can be reliably verified. A model can propose an answer, receive feedback from a checker, and use that feedback to guide its search.
 
-These are not all the same kind of news. Some come with public mathematical manuscripts and formal proofs; others are rumors about results that have not been released. But why are they appearing in the same conversation?
+Mathematics offers another setting in which to examine this idea.
+
+Over the past few weeks, OpenAI and Anthropic have reported several remarkable results in mathematics and computational complexity, including claimed refutations of the Exponential Time Hypothesis (ETH). A claimed proof of the Riemann hypothesis has also attracted considerable attention. Meanwhile, rumors have circulated that AI might be approaching a solution to P versus NP, or even finding new ways to break RSA encryption.
+
+Behind these seemingly different developments lies a common question: what is the relationship between finding a solution and verifying one?
+
+This is not merely a question about the capabilities of today's AI models. It is also at the heart of one of the most fundamental problems in computer science: P versus NP.
 
 ## A rather unusual autumn for mathematics
 
@@ -20,8 +26,6 @@ These are not all the same kind of news. Some come with public mathematical manu
 - **Late November:** Rumors circulated about efficient integer factoring and other cryptanalytic breakthroughs. [Le Monde's December 1 reporting](https://www.lemonde.fr/en/science/article/2026/12/01/why-breakthroughs-in-ai-cryptography-spark-fears-over-the-security-of-banking-and-online-transactions_6792304_10.html) describes the concerns, but no public result I have seen establishes a practical break of modern RSA.
 
 The first and third developments concern the complexity of computation. The second concerns the distribution of prime numbers. The last concerns the practical security of algorithms built on computational difficulty. They are related, but none automatically implies the others.
-
-In my [previous article on chess AI]({% post_url 2026-11-13-chess-ai-understanding %}), I wrote about the difference between finding a strong move and understanding why it works. These developments made me revisit an even more basic question: why is finding an answer often so much harder than checking it?
 
 To understand why a new SAT algorithm could lead to speculation about the security of the internet, I think it helps to start with a much smaller problem.
 
