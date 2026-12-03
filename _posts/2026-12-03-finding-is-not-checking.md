@@ -27,9 +27,11 @@ This is not merely a question about the capabilities of today's AI models. It is
 
 The first and third developments concern the complexity of computation. The second concerns the distribution of prime numbers. The last concerns the practical security of algorithms built on computational difficulty. They are related, but none automatically implies the others.
 
-To understand why a new SAT algorithm could lead to speculation about the security of the internet, I think it helps to start with a much smaller problem.
+To understand what these developments would mean, it helps to unpack the underlying problems: P versus NP, Boolean satisfiability, the Exponential Time Hypothesis, the Riemann hypothesis, and the computational assumptions behind RSA. We can start with the distinction that connects most directly to verification.
 
-## Two kinds of easy
+## What is P vs NP?
+
+P versus NP is a fundamental open problem in computer science. In its simplest form, it asks whether every decision problem for which a proposed yes answer can be checked efficiently can also be solved efficiently. The question is not whether computers can eventually find an answer, but how the computational effort grows as the problem gets larger.
 
 Imagine that I give you a hundred shopping vouchers, each with an integer value, and ask whether some subset adds up to exactly $1,501. If I hand you a proposed subset, you can add the numbers and check it. Finding that subset without a hint is a different task.
 
@@ -47,7 +49,9 @@ A shortest-path decision problem belongs to P. Generalized Sudoku, subset sum, a
 
 Notice that NP does not mean non-polynomial. It stands for nondeterministic polynomial time. And verification here has a specific mathematical meaning: checking a certificate for a yes instance, not judging whether an explanation sounds persuasive.
 
-## Why the October news started with SAT
+## What is SAT, and why does it matter?
+
+Boolean satisfiability (SAT) is the problem of determining whether a logical formula can be made true by assigning true or false to its variables. It is the decision problem underlying the October ETH claims. A particularly important version, 3-SAT, restricts each clause to three literals (variables or their negations). To see what that means, consider a small example.
 
 Consider three Boolean variables, x, y and z. Each is either true or false. Suppose I ask whether the following expression can be made true:
 
@@ -61,7 +65,7 @@ This is the idea behind 3-SAT: a conjunction of clauses with three literals per 
 
 What makes 3-SAT important is not simply that it can be difficult. Every problem in NP can be transformed into an instance of 3-SAT in polynomial time. This is called a reduction. If we found a polynomial-time algorithm for 3-SAT, those transformations would give polynomial-time algorithms for every problem in NP.
 
-### From satisfiability to real-world optimization
+### From SAT to real-world optimization
 
 To understand why a breakthrough in SAT could matter beyond mathematics, consider hospital scheduling. Suppose a hospital needs to schedule eight surgeries across three operating rooms. Each surgery has a duration, a surgeon, and specific equipment and staffing requirements.
 
@@ -123,9 +127,9 @@ This is precisely why the recent claims about the Exponential Time Hypothesis de
 
 The [Clay Mathematics Institute's description of P versus NP](https://www.claymath.org/millennium/p-vs-np/) provides the formal background.
 
-## From a faster SAT algorithm to P = NP?
+## What is the Exponential Time Hypothesis (ETH)?
 
-Recent reports about OpenAI and Anthropic concern a more specific conjecture, the Exponential Time Hypothesis, or ETH.
+The Exponential Time Hypothesis (ETH) is a conjecture about how much computational effort is needed to solve 3-SAT in the worst case. Whereas P versus NP asks whether polynomial-time algorithms exist, ETH proposes a stronger barrier: even subexponential time is unattainable for 3-SAT. This is the conjecture at issue in the October reports about OpenAI and Anthropic.
 
 ETH says that 3-SAT cannot be solved in subexponential time in the number of variables. In standard notation, it rules out a running time of $2^{o(n)}$ up to polynomial input-size factors.
 
@@ -143,11 +147,11 @@ Many lower bounds in fine-grained complexity are conditional on ETH or stronger 
 
 And asymptotic improvement does not necessarily mean practical improvement. A new algorithm may become faster only at input sizes that are far beyond anything we can process.
 
-## Why prime numbers entered the conversation
+## What is the Riemann hypothesis?
 
-While the SAT discussion was still unfolding, the November Riemann hypothesis announcement brought prime numbers into the headlines. And prime numbers are also at the heart of the RSA rumors. That makes the connection tempting, although the Riemann hypothesis concerns a different kind of mathematical structure.
+The Riemann hypothesis, proposed by Bernhard Riemann in 1859, is a conjecture in number theory about the zeros of a mathematical function called the Riemann zeta function. Its importance comes from the connection between those zeros and the distribution of prime numbers. Unlike P versus NP or ETH, it is not directly a conjecture about the running time of algorithms.
 
-Prime numbers are easy to recognize in small examples. Their distribution becomes less obvious as we look at larger intervals.
+A prime number is an integer greater than one that is divisible only by one and itself. The primes begin 2, 3, 5, 7, 11, 13, and so on. There are infinitely many of them, but their spacing is irregular. How accurately can we describe the number of primes below a given threshold? This is where the Riemann hypothesis enters the picture.
 
 ![Prime numbers highlighted among the integers from one to one hundred]({{ '/assets/images/complexity/primes.svg' | relative_url }})
 
@@ -165,9 +169,11 @@ Recent reports of an AI-assisted proof are especially interesting in the context
 
 Nor is the Riemann hypothesis itself an example of an NP-complete decision problem. It is a statement about infinitely many zeros. A finite formal proof, once supplied, may be mechanically checked; that is not the same as having a polynomial-time procedure for finding proofs of arbitrary mathematical statements.
 
-## From prime numbers to the RSA rumors
+## RSA encryption and the difficulty of factoring
 
-Now we can return to the rumors about cryptography. Suppose I multiply two primes:
+RSA, named after Ron Rivest, Adi Shamir, and Leonard Adleman, is a public-key cryptographic system introduced in the 1970s. Unlike symmetric cryptography, which uses a shared secret key, public-key cryptography uses a public key and a corresponding private key. RSA can be used for encryption and digital signatures; in modern systems, bulk data is typically encrypted using symmetric algorithms instead.
+
+The mathematical idea behind RSA relies on an asymmetry: multiplying two large primes is computationally easy, while recovering those primes from their product is believed to be difficult for classical computers. This is why the rumors about factoring matter. Suppose I multiply two primes:
 
 $$
 53\times61=3233.
