@@ -65,65 +65,7 @@ This is the idea behind 3-SAT: a conjunction of clauses with three literals per 
 
 What makes 3-SAT important is not simply that it can be difficult. Every problem in NP can be transformed into an instance of 3-SAT in polynomial time. This is called a reduction. If we found a polynomial-time algorithm for 3-SAT, those transformations would give polynomial-time algorithms for every problem in NP.
 
-### From SAT to real-world optimization
-
-To understand why a breakthrough in SAT could matter beyond mathematics, consider hospital scheduling. Suppose a hospital needs to schedule eight surgeries across three operating rooms. Each surgery has a duration, a surgeon, and specific equipment and staffing requirements.
-
-The first step is to decide what the schedule must satisfy and what we would like it to achieve.
-
-| Hard constraints (mandatory) | Soft constraints and objectives (trade-offs) |
-| --- | --- |
-| No overlapping surgeries in the same room | Minimize overtime |
-| No surgeon in two rooms simultaneously | Minimize idle time |
-| Required equipment and staff must be available | Accommodate scheduling preferences |
-
-A mathematical model translates these requirements into decision variables, constraints, and an objective function. For example, a binary variable $x_{s,r,t}$ equals one if surgery s starts in room r at time t, and zero otherwise. Each surgery must start exactly once. Constraints prevent overlapping assignments and enforce resource availability.
-
-With 100 surgeries, 20 rooms, and 48 possible start times, this particular encoding could introduce 96,000 binary variables before eliminating impossible assignments.
-
-We might minimize a weighted combination of overtime hours O, internal idle hours I, and preference violations V:
-
-$$
-\min (10O+5I+2V).
-$$
-
-The weights are illustrative; they represent decisions about the relative importance of competing goals.
-
-![Optimization workflow from inputs and constraints to mathematical model, solver and verification]({{ '/assets/images/complexity/optimization-workflow.svg' | relative_url }})
-
-Once the model is defined, we pass it to an optimization solver such as Gurobi, CPLEX, or [Google OR-Tools](https://developers.google.com/optimization). Mixed-integer programming (MILP) and constraint programming are common approaches. Ordinary continuous linear programming already admits polynomial-time algorithms; it is the discrete decisions in general integer and combinatorial optimization that introduce the difficulty discussed here.
-
-The solver's task is not simply to evaluate the objective function. It must determine which combination of decisions produces the best feasible outcome. Modern solvers use techniques such as branch and bound, cutting planes, constraint propagation, and heuristics to explore this space without enumerating every possible solution.
-
-![Illustrative search tree showing conflicts, a feasible incumbent and pruning by a lower bound]({{ '/assets/images/complexity/optimization-search.svg' | relative_url }})
-
-For example, if we already have a feasible schedule with cost 32 and can establish that every schedule in a branch costs at least 40, we can discard that branch. Different solvers combine different techniques to obtain good solutions and bounds.
-
-Now compare two candidate schedules. Assume surgeries A, B and G share a surgeon; C, D and H share another; and E and F share a third. Both schedules satisfy the simplified room and surgeon constraints.
-
-![Two feasible schedules with different completion times and internal idle hours]({{ '/assets/images/complexity/optimization-schedules.svg' | relative_url }})
-
-Schedule B finishes an hour earlier and eliminates four hours of gaps between surgeries. Given a proposed schedule, checking its constraints and calculating its objective value are relatively straightforward. Finding the best schedule among all possible schedules is a different problem. Even establishing that a feasible schedule is globally optimal may require considerable additional computation. A solver may return a feasible incumbent and a bound rather than a proven optimum when its time limit expires.
-
-This brings us back to SAT.
-
-Instead of asking directly for the optimal schedule, we could ask a yes-or-no question: does there exist a feasible schedule whose total cost is no greater than K?
-
-For suitably encoded combinatorial optimization problems with bounded integer objectives, this is a decision problem that can be translated into satisfiability. We could first ask whether a schedule exists with a cost of at most 100, then 50, then 25. By adjusting the threshold according to the answers, we can progressively narrow the range containing the optimal objective value.
-
-![Repeated satisfiability queries narrow the integer objective threshold to 32]({{ '/assets/images/complexity/optimization-sat.svg' | relative_url }})
-
-In this hypothetical example, a yes answer at 32 and a no answer at 31 establish the optimal integer cost. A satisfying assignment supplies a corresponding schedule. The no answer must be established by a correct decision procedure, not simply by a search timing out.
-
-This is not merely a theoretical connection. Google's [CP-SAT solver](https://developers.google.com/optimization/cp/cp_solver) already incorporates SAT-solving techniques into a broader constraint optimization framework.
-
-If a practical polynomial-time algorithm for 3-SAT were discovered, the implications could extend to scheduling, logistics, resource allocation, manufacturing, and many other applications of combinatorial optimization.
-
-Would we still need optimization solvers? Certainly. We would still need to describe the problem, encode its constraints, define the objective, and recover a usable solution. What could change dramatically is the computational machinery underneath the solver. Problems for which we currently spend hours searching for a sufficiently good solution might become problems for which we can efficiently obtain a global optimum.
-
-But this possibility depends on more than a theoretical improvement in running time. A subexponential algorithm is not necessarily a polynomial-time algorithm, and a polynomial-time algorithm is not necessarily practical. Encoding overhead, constants, and the structure of real instances all matter. Nor does faster computation resolve uncertainty in surgery durations or decide which objectives a hospital ought to prioritize.
-
-This is precisely why the recent claims about the Exponential Time Hypothesis deserve a closer look. What kind of computational barrier has actually been challenged, and how much of that barrier remains?
+SAT is also used in practical systems for hardware verification, planning, and constraint optimization. We will return to a detailed scheduling example after introducing the remaining mathematical background.
 
 The [Clay Mathematics Institute's description of P versus NP](https://www.claymath.org/millennium/p-vs-np/) provides the formal background.
 
@@ -189,7 +131,89 @@ Conversely, P = NP would imply polynomial-time methods for finding witnesses to 
 
 This is why I am cautious about treating a complexity-theory result as an immediate announcement that online banking is no longer secure.
 
-## Search, verification, and the limits of computation
+## From mathematical breakthroughs to real-world applications
+
+The mathematical background gives us a way to assess the practical significance of these claims. Not every conjecture has the same kind of application, and a proof of a theorem does not necessarily provide a useful algorithm.
+
+| Mathematical topic | Related applications | What a breakthrough could change |
+| --- | --- | --- |
+| P versus NP | Discrete optimization, automated reasoning, cryptography | The theoretical tractability of efficiently verifiable decision problems |
+| SAT and 3-SAT | Hardware and software verification, planning, scheduling | The efficiency of constraint solving and combinatorial search |
+| ETH | Algorithm design and fine-grained complexity | Conditional lower bounds on running times |
+| Riemann hypothesis | Computational number theory and prime distribution | Error bounds and guarantees for certain number-theoretic computations |
+| RSA and factoring | Public-key encryption and digital signatures | The security of RSA if practical factoring becomes efficient |
+
+These connections differ in strength. SAT is already used directly in engineering tools. ETH is primarily a theoretical assumption used to establish conditional complexity bounds. The Riemann hypothesis has consequences for number theory, but its proof alone would not provide a practical RSA attack.
+
+### Case study: hospital scheduling and optimization solvers
+
+To understand why a breakthrough in SAT could matter beyond mathematics, consider hospital scheduling. Suppose a hospital needs to schedule eight surgeries across three operating rooms. Each surgery has a duration, a surgeon, and specific equipment and staffing requirements.
+
+The first step is to decide what the schedule must satisfy and what we would like it to achieve.
+
+| Hard constraints (mandatory) | Soft constraints and objectives (trade-offs) |
+| --- | --- |
+| No overlapping surgeries in the same room | Minimize overtime |
+| No surgeon in two rooms simultaneously | Minimize idle time |
+| Required equipment and staff must be available | Accommodate scheduling preferences |
+
+A mathematical model translates these requirements into decision variables, constraints, and an objective function. For example, a binary variable $x_{s,r,t}$ equals one if surgery s starts in room r at time t, and zero otherwise. Each surgery must start exactly once. Constraints prevent overlapping assignments and enforce resource availability.
+
+With 100 surgeries, 20 rooms, and 48 possible start times, this particular encoding could introduce 96,000 binary variables before eliminating impossible assignments.
+
+We might minimize a weighted combination of overtime hours O, internal idle hours I, and preference violations V:
+
+$
+\min (10O+5I+2V).
+$
+
+The weights are illustrative; they represent decisions about the relative importance of competing goals.
+
+![Optimization workflow from inputs and constraints to mathematical model, solver and verification]({{ '/assets/images/complexity/optimization-workflow.svg' | relative_url }})
+
+Once the model is defined, we pass it to an optimization solver such as Gurobi, CPLEX, or [Google OR-Tools](https://developers.google.com/optimization). Mixed-integer programming (MILP) and constraint programming are common approaches. Ordinary continuous linear programming already admits polynomial-time algorithms; it is the discrete decisions in general integer and combinatorial optimization that introduce the difficulty discussed here.
+
+The solver's task is not simply to evaluate the objective function. It must determine which combination of decisions produces the best feasible outcome. Modern solvers use techniques such as branch and bound, cutting planes, constraint propagation, and heuristics to explore this space without enumerating every possible solution.
+
+![Illustrative search tree showing conflicts, a feasible incumbent and pruning by a lower bound]({{ '/assets/images/complexity/optimization-search.svg' | relative_url }})
+
+For example, if we already have a feasible schedule with cost 32 and can establish that every schedule in a branch costs at least 40, we can discard that branch. Different solvers combine different techniques to obtain good solutions and bounds.
+
+Now compare two candidate schedules. Assume surgeries A, B and G share a surgeon; C, D and H share another; and E and F share a third. Both schedules satisfy the simplified room and surgeon constraints.
+
+![Two feasible schedules with different completion times and internal idle hours]({{ '/assets/images/complexity/optimization-schedules.svg' | relative_url }})
+
+Schedule B finishes an hour earlier and eliminates four hours of gaps between surgeries. Given a proposed schedule, checking its constraints and calculating its objective value are relatively straightforward. Finding the best schedule among all possible schedules is a different problem. Even establishing that a feasible schedule is globally optimal may require considerable additional computation. A solver may return a feasible incumbent and a bound rather than a proven optimum when its time limit expires.
+
+This brings us back to SAT.
+
+Instead of asking directly for the optimal schedule, we could ask a yes-or-no question: does there exist a feasible schedule whose total cost is no greater than K?
+
+For suitably encoded combinatorial optimization problems with bounded integer objectives, this is a decision problem that can be translated into satisfiability. We could first ask whether a schedule exists with a cost of at most 100, then 50, then 25. By adjusting the threshold according to the answers, we can progressively narrow the range containing the optimal objective value.
+
+![Repeated satisfiability queries narrow the integer objective threshold to 32]({{ '/assets/images/complexity/optimization-sat.svg' | relative_url }})
+
+In this hypothetical example, a yes answer at 32 and a no answer at 31 establish the optimal integer cost. A satisfying assignment supplies a corresponding schedule. The no answer must be established by a correct decision procedure, not simply by a search timing out.
+
+This is not merely a theoretical connection. Google's [CP-SAT solver](https://developers.google.com/optimization/cp/cp_solver) already incorporates SAT-solving techniques into a broader constraint optimization framework.
+
+If a practical polynomial-time algorithm for 3-SAT were discovered, the implications could extend to scheduling, logistics, resource allocation, manufacturing, and many other applications of combinatorial optimization.
+
+Would we still need optimization solvers? Certainly. We would still need to describe the problem, encode its constraints, define the objective, and recover a usable solution. What could change dramatically is the computational machinery underneath the solver. Problems for which we currently spend hours searching for a sufficiently good solution might become problems for which we can efficiently obtain a global optimum.
+
+But this possibility depends on more than a theoretical improvement in running time. A subexponential algorithm is not necessarily a polynomial-time algorithm, and a polynomial-time algorithm is not necessarily practical. Encoding overhead, constants, and the structure of real instances all matter. Nor does faster computation resolve uncertainty in surgery durations or decide which objectives a hospital ought to prioritize.
+
+This is why the distinction between refuting ETH and finding a practical polynomial-time algorithm matters to an engineer. Neither a better asymptotic bound nor a faster SAT solver automatically translates into a faster scheduling system.
+
+### Case study: cryptography and computational difficulty
+
+Scheduling and cryptography illustrate opposite sides of the same engineering question. In scheduling, computational difficulty is an obstacle: we want to find a better solution in less time. In RSA, the difficulty of recovering a private key from public information is part of the security foundation.
+
+A practical factoring breakthrough could require replacing vulnerable RSA deployments, while a practical general-purpose polynomial-time algorithm for NP-complete problems would have much broader implications for computational cryptography. A proof of the Riemann hypothesis or a refutation of ETH alone would not establish either outcome.
+
+The relevant questions are therefore not just whether a mathematical result is correct, but whether it supplies a constructive algorithm, whether that algorithm applies to the problem at hand, and whether it is efficient at realistic input sizes.
+
+### Search, verification, and the limits of computation
 
 We can now return to the question raised at the beginning of this article. What do the reported developments in SAT, ETH, the Riemann hypothesis, and cryptography actually have in common?
 
