@@ -68,7 +68,7 @@ This is an instance of 3-SAT: a conjunction of clauses with three literals per c
 
 What makes 3-SAT important is not simply that it can be difficult. Every problem in NP can be transformed into an instance of 3-SAT in polynomial time. This is called a reduction. If we found a polynomial-time algorithm for 3-SAT, those transformations would give polynomial-time algorithms for every problem in NP.
 
-SAT is also used in practical systems for hardware verification, planning, and constraint optimization. We will return to a detailed scheduling example after introducing the remaining mathematical background.
+SAT is already used in hardware verification, planning, and constraint optimization. A faster general-purpose SAT algorithm could therefore matter well beyond Boolean formulas.
 
 The [Clay Mathematics Institute's description of P versus NP](https://www.claymath.org/millennium/p-vs-np/) provides the formal background.
 
@@ -134,23 +134,9 @@ Conversely, P = NP would imply polynomial-time methods for finding witnesses to 
 
 This is why I am cautious about treating a complexity-theory result as an immediate announcement that online banking is no longer secure.
 
-## From mathematical breakthroughs to real-world applications
+## What would a faster SAT solver actually change?
 
-The mathematical background gives us a way to assess the practical significance of these claims. Not every conjecture has the same kind of application, and a proof of a theorem does not necessarily provide a useful algorithm.
-
-| Mathematical topic | Related applications | What a breakthrough could change |
-| --- | --- | --- |
-| P versus NP | Discrete optimization, automated reasoning, cryptography | The theoretical tractability of efficiently verifiable decision problems |
-| SAT and 3-SAT | Hardware and software verification, planning, scheduling | The efficiency of constraint solving and combinatorial search |
-| ETH | Algorithm design and fine-grained complexity | Conditional lower bounds on running times |
-| Riemann hypothesis | Computational number theory and prime distribution | Error bounds and guarantees for certain number-theoretic computations |
-| RSA and factoring | Public-key encryption and digital signatures | The security of RSA if practical factoring becomes efficient |
-
-These connections differ in strength. SAT is already used directly in engineering tools. ETH is primarily a theoretical assumption used to establish conditional complexity bounds. The Riemann hypothesis has consequences for number theory, but its proof alone would not provide a practical RSA attack.
-
-### Case study: hospital scheduling and optimization solvers
-
-To understand why a breakthrough in SAT could matter beyond mathematics, consider hospital scheduling. Suppose a hospital needs to schedule eight surgeries across three operating rooms. Each surgery has a duration, a surgeon, and specific equipment and staffing requirements.
+Consider a hospital trying to schedule its operating rooms. What would a faster SAT algorithm actually change? Suppose a hospital needs to schedule eight surgeries across three operating rooms. Each surgery has a duration, a surgeon, and specific equipment and staffing requirements.
 
 The first step is to decide what the schedule must satisfy and what we would like it to achieve.
 
@@ -206,94 +192,42 @@ Would we still need optimization solvers? Certainly. We would still need to desc
 
 But this possibility depends on more than a theoretical improvement in running time. A subexponential algorithm is not necessarily a polynomial-time algorithm, and a polynomial-time algorithm is not necessarily practical. Encoding overhead, constants, and the structure of real instances all matter. Nor does faster computation resolve uncertainty in surgery durations or decide which objectives a hospital ought to prioritize.
 
-This is why the distinction between refuting ETH and finding a practical polynomial-time algorithm matters to an engineer. Neither a better asymptotic bound nor a faster SAT solver automatically translates into a faster scheduling system.
 
-### Case study: cryptography and computational difficulty
 
-Scheduling and cryptography illustrate opposite sides of the same engineering question. In scheduling, computational difficulty is an obstacle: we want to find a better solution in less time. In RSA, the difficulty of recovering a private key from public information is part of the security foundation.
+## Why AI is particularly good at these problems
 
-A practical factoring breakthrough could require replacing vulnerable RSA deployments, while a practical general-purpose polynomial-time algorithm for NP-complete problems would have much broader implications for computational cryptography. A proof of the Riemann hypothesis or a refutation of ETH alone would not establish either outcome.
+There is something curious about the relationship between scheduling and RSA. In one case, we spend considerable effort trying to make a search faster. In the other, we build a security system around the hope that a particular search stays difficult.
 
-The relevant questions are therefore not just whether a mathematical result is correct, but whether it supplies a constructive algorithm, whether that algorithm applies to the problem at hand, and whether it is efficient at realistic input sizes.
+The Riemann hypothesis is different again. A proof would tell us something profound about prime numbers, but it would not necessarily give us a faster way to factor an integer. And an improvement in SAT might change the algorithms we use for scheduling, hardware verification, or planning without settling P versus NP.
 
-### Search, verification, and the limits of computation
-
-We can now return to the question raised at the beginning of this article. What do the reported developments in SAT, ETH, the Riemann hypothesis, and cryptography actually have in common?
-
-They are not different versions of the same mathematical problem. Rather, they expose different aspects of the relationship between constructing a result, checking it, and the computational resources required to do either.
-
-| Problem | What we are trying to find | What we can check |
-| --- | --- | --- |
-| 3-SAT | A satisfying assignment | Whether every clause is satisfied |
-| Scheduling | A feasible schedule with the lowest cost | Feasibility and objective value; optimality requires further evidence |
-| ETH | A faster algorithm for 3-SAT | A proof of correctness and the claimed running-time bound |
-| Riemann hypothesis | A proof about all nontrivial zeros | A supplied formal proof against the intended statement |
-| RSA factoring | The prime factors of a public modulus | Whether their product equals the modulus |
-
-The distinction between these rows matters. Checking a satisfying assignment is not the same as proving that no assignment exists. Checking the cost of a schedule is not the same as proving that no cheaper schedule exists. And checking a proof of a faster algorithm is not the same as running that algorithm on a large instance.
-
-P versus NP gives one precise formulation of the gap between search and verification. ETH asks whether an even stronger computational barrier exists for a particular NP-complete problem. RSA illustrates how a related asymmetry can become a useful engineering assumption. The Riemann hypothesis illustrates a different kind of search: discovering a finite argument that establishes a statement about infinitely many mathematical objects.
-
-### Where AI enters the picture
-
-A conventional optimization solver already uses a form of structured search and feedback. It generates candidate solutions, propagates constraints, learns from conflicts, and uses bounds to discard parts of the search space. A language model coupled to a verifier introduces another way to guide that search.
+What brings these problems together for me is the role of verification.
 
 ![Proposal, verification and feedback loop]({{ '/assets/images/complexity/loop.svg' | relative_url }})
 
-Consider three applications of this architecture:
+Think about the chess engine from my previous article. It can examine a continuation and use what it learns to decide where to search next. A scheduling solver does something similar with constraints and bounds. With formal mathematics, a language model can propose a lemma or a proof tactic and ask a system such as [Lean](https://lean-lang.org/faq/) whether the resulting proof is valid.
 
-- In chess, a model proposes a move or a variation. Legal moves can be checked exactly, while an engine provides an evaluation that is generally not a proof of optimal play.
-- In scheduling, a model proposes an assignment or a search strategy. A solver can check feasibility, calculate cost, and potentially establish bounds on the optimum.
-- In mathematics, a model proposes a lemma, a proof tactic, or an algorithm. A proof assistant such as [Lean](https://lean-lang.org/faq/) can check a formal proof against a precise statement and its assumptions.
+This is a particularly attractive environment for reinforcement learning with verifiable rewards (RLVR). The model can try something, get feedback, and try again. We do not need a person to read every candidate proof or inspect every proposed schedule.
 
-The model does not need to replace the checker. Its value may lie in proposing candidates that are more promising than those generated by a conventional search strategy. In reinforcement learning with verifiable rewards (RLVR), the result of checking a candidate can also become a training signal, allowing the model to improve its future proposals.
+But there is a difference between learning to search more effectively and discovering a new algorithm. An AI that helps a solver find a good schedule in ten minutes instead of an hour is already useful. An AI that discovers an algorithm with a better worst-case complexity has done something else: it has changed our knowledge of the problem itself.
 
-This suggests two distinct ways AI could improve optimization. It could learn to solve existing instances more efficiently, for example by proposing a strong initial schedule or choosing better branches. Or it could discover a genuinely new algorithm, together with a proof that the algorithm works and has a better worst-case running time. The second achievement is qualitatively different from the first: it changes what we know about the problem, not just how well we solve a particular instance.
+Neither achievement requires P = NP. Chess engines became stronger than any human without solving chess. I can imagine a similar future for many optimization problems, where AI makes the instances we actually care about much easier to solve even if the worst-case complexity remains unchanged.
 
-Neither requires P = NP. An AI system could become extraordinarily effective on the instances we encounter in practice while the worst-case problem remains computationally hard. Conversely, a proof that P = NP would not automatically make today's AI models better at search. We would still need an algorithm with useful computational costs and an implementation suited to the problem.
+And a verifier is not always answering the question we think it is. Checking a schedule's cost does not establish that no cheaper schedule exists. Checking a formal proof establishes a result relative to its formal statement and assumptions. A chess engine's evaluation is not necessarily a proof of optimal play. These distinctions matter when we talk about what AI has discovered.
 
-### What a mathematical breakthrough would actually change
+## What happens after we find the answer?
 
-The implications of the recent claims therefore depend on what is established.
+My intuition is still that P is not equal to NP. I have no proof, of course. But I do not think the success of AI at finding mathematical proofs is a particularly good reason to expect the conjecture to go the other way.
 
-If ETH is false, a particular proposed exponential-time barrier for 3-SAT falls. This would affect complexity results conditional on that barrier, but it would not establish polynomial-time solvability. If a practical polynomial-time algorithm for 3-SAT were discovered, many discrete optimization problems could benefit through efficient reductions, and conventional computational one-way functions would face a much more fundamental challenge. If only integer factoring became efficient, RSA would be threatened without settling P versus NP. And if the Riemann hypothesis were proved, we would gain a major result about prime distribution without automatically obtaining an efficient factoring algorithm.
+What I find more interesting is what happens when an AI produces a proof that people have difficulty understanding. If the proof is correct, the system has achieved something substantial. It would be unfair to describe that as merely checking an answer. The checker did not construct the argument.
 
-These are different outcomes. The fact that they appear together in the news does not make them logically equivalent.
+Can the model also tell us which idea made the proof work? Can it explain why a weaker assumption is insufficient, or use the same idea to solve a different problem?
 
-What connects them is the possibility that AI can help us discover new ways to navigate difficult search spaces, and that precise verification can help distinguish a genuine discovery from a plausible-looking claim. Verification is a powerful source of feedback, not a guarantee that the search itself is cheap.
+Those questions remind me of the hospital scheduling example. A schedule can be perfectly feasible under the rules we gave the solver. Then a surgeon becomes unavailable, or a procedure takes longer than expected. We may have to change the model rather than simply run the same search again. A system that can recognize which assumptions no longer hold would be much more useful than one that keeps producing answers to the old problem.
 
-## Does better problem solving mean better understanding?
+The difficulty becomes even more apparent in robotics and science. A robot can succeed repeatedly in simulation while the simulation misses something important about the physical world. A mathematical verifier has a precise statement to check; in the physical world, deciding what ought to be checked can itself be a large part of the problem.
 
-My intuition remains that P is not equal to NP. I have no proof of that, and it is not a prediction about how capable AI will become. It is a conjectural judgment about worst-case computational complexity.
+I do not see this as a reason to dismiss AI-assisted discovery. Learning to construct successful proofs may also teach a model ideas that generalize. I would like to see how well those ideas survive a change in the problem, rather than judge understanding solely by the number of accepted proofs.
 
-Suppose that future AI systems routinely find proofs that humans struggle to discover. Suppose they also generate better schedules than existing solvers and discover algorithms that invalidate long-standing complexity assumptions. I would regard these as genuine achievements in problem solving, not merely as verification. The verifier did not supply the solution; something had to construct it.
+When I started building a chess coach, I already had access to an engine that could find much better moves than I could. What I wanted was to learn something from those moves that I could take into my next game.
 
-But this still leaves open the question from my previous article on chess: what would count as evidence that the system understands the solution?
-
-### Three different achievements
-
-First, there is finding a result. A chess engine finds a strong move, an optimization system finds a good schedule, or a mathematical system constructs a proof.
-
-Second, there is establishing what the result guarantees. A move is legal but not necessarily optimal. A schedule is feasible but not necessarily the best. A formal proof is valid relative to its statement and assumptions, but those assumptions and the intended interpretation still matter.
-
-Third, there is understanding the structure behind the result. Can the system identify why a move works, which constraints make a scheduling problem difficult, or which mathematical idea makes a proof possible? Can it use that idea when the problem changes?
-
-These distinctions become especially clear in optimization. Imagine that a hospital changes its staffing rules or that surgery durations become uncertain. A previously optimal schedule may no longer be feasible or useful. A system that understands the model should be able to identify which assumptions changed, reformulate the problem, and explain the resulting trade-offs. Repeatedly finding schedules that pass yesterday's checker would not be enough.
-
-The same applies to a mathematical proof. A formally accepted proof may be a major discovery even if its central ideas are not yet accessible to people. But if a system can isolate the essential lemma, explain why weaker assumptions fail, and adapt the argument to related problems, that provides additional evidence of a more general capability.
-
-### Beyond domains with precise verifiers
-
-Chess, SAT, and formal mathematics offer unusually well-defined environments. We can specify the rules or statements, inspect a proposed answer, and often obtain useful feedback without acting in the physical world.
-
-Many real-world tasks do not offer that convenience. A hospital schedule may satisfy every encoded constraint while overlooking an important clinical requirement. A robot may succeed in simulation because the simulator omitted a physical interaction. A scientific prediction may agree with existing observations but fail outside the conditions in which it was tested.
-
-In such settings, the difficult question is not only how to search for an answer but also how to determine whether the checker represents the problem we actually care about. Improving the search algorithm does not automatically improve that representation.
-
-This is why I would not equate a breakthrough in computational complexity with a complete account of intelligence. Even if P = NP, not every mathematical truth would become efficiently discoverable, and problems involving uncertain observations, incomplete specifications, or undecidability would not simply disappear.
-
-At the same time, I do not think understanding must be inaccessible to a system trained through verification. Learning to construct successful arguments may help a model discover reusable abstractions. Whether it has done so is an empirical question: we can examine its explanations, test it under changed assumptions, and see whether it transfers the underlying ideas rather than merely reproducing successful outputs.
-
-The lesson I take from chess and these mathematical developments is that verification can be an extraordinarily powerful foundation for learning and discovery. It can tell us when a candidate satisfies a precise criterion. It can guide search and help establish results that once seemed out of reach. But the ability to find a result, the evidence that it is correct, and the ability to understand and generalize its underlying ideas remain distinct.
-
-As a chess player, I wanted a coach who could help me recognize an idea in the next game, not simply tell me which move was best in the last one. The same distinction is worth preserving as AI becomes a more capable participant in mathematics, optimization, and science.
+As AI becomes better at mathematics, I find myself wanting much the same thing from its discoveries.
