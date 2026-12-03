@@ -8,9 +8,22 @@ tags: [Blogs, Mathematics, AI]
 description: "An illustrated introduction to P versus NP, SAT, ETH, prime numbers, and AI-assisted mathematical discovery."
 ---
 
-In my [previous article on chess AI]({% post_url 2026-11-13-chess-ai-understanding %}), I described the distance between finding a strong move and explaining why it works. Recent reports of AI-assisted mathematical discoveries have brought me back to a related distinction: finding an answer and checking one.
+Over the past few weeks, my feed has been full of rather extraordinary claims about AI and mathematics. First came reports that OpenAI and Anthropic had independently found algorithms that refute the Exponential Time Hypothesis. Then came a claimed proof of the Riemann hypothesis. By late November, people were speculating that P versus NP might be close to being solved, or that RSA and other cryptographic systems might already have been broken.
 
-As someone who works on AI and used to play chess professionally, I find this distinction more interesting than the headlines about machines solving mathematics. It leads to a question computer scientists have been asking for decades.
+These are not all the same kind of news. Some come with public mathematical manuscripts and formal proofs; others are rumors about results that have not been released. But why are they appearing in the same conversation?
+
+## A rather unusual autumn for mathematics
+
+- **October 25–26:** OpenAI published [The Exponential Time Hypothesis is False](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), and Anthropic reported a separate result. Both claim subexponential algorithms for satisfiability. The results remain subject to scrutiny; [TechCrunch's October 27 report](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) describes the examination effort.
+- **November 20:** Levent Alpöge announced a claimed proof of the Riemann hypothesis developed with Claude. [Nature reported](https://www.nature.com/articles/d41586-026-03812-7) that a separate human-written proof claim appeared the same day. Independent formal checks of the AI-assisted proof subsequently passed, according to [this December 1 review](https://papex.org/blog/ai-math-claims-november-2026-what-was-checked).
+- **November 23–24:** Both labs reported results separating VP and VNP, algebraic analogues of P and NP. These concern arithmetic circuits, not the original Boolean P versus NP problem.
+- **Late November:** Rumors circulated about efficient integer factoring and other cryptanalytic breakthroughs. [Le Monde's December 1 reporting](https://www.lemonde.fr/en/science/article/2026/12/01/why-breakthroughs-in-ai-cryptography-spark-fears-over-the-security-of-banking-and-online-transactions_6792304_10.html) describes the concerns, but no public result I have seen establishes a practical break of modern RSA.
+
+The first and third developments concern the complexity of computation. The second concerns the distribution of prime numbers. The last concerns the practical security of algorithms built on computational difficulty. They are related, but none automatically implies the others.
+
+In my [previous article on chess AI]({% post_url 2026-11-13-chess-ai-understanding %}), I wrote about the difference between finding a strong move and understanding why it works. These developments made me revisit an even more basic question: why is finding an answer often so much harder than checking it?
+
+To understand why a new SAT algorithm could lead to speculation about the security of the internet, I think it helps to start with a much smaller problem.
 
 ## Two kinds of easy
 
@@ -30,7 +43,7 @@ A shortest-path decision problem belongs to P. Generalized Sudoku, subset sum, a
 
 Notice that NP does not mean non-polynomial. It stands for nondeterministic polynomial time. And verification here has a specific mathematical meaning: checking a certificate for a yes instance, not judging whether an explanation sounds persuasive.
 
-## A problem that can stand in for many others
+## Why the October news started with SAT
 
 Consider three Boolean variables, x, y and z. Each is either true or false. Suppose I ask whether the following expression can be made true:
 
@@ -50,13 +63,13 @@ This is why one algorithm could matter far beyond the problem for which it was d
 
 The [Clay Mathematics Institute's description of P versus NP](https://www.claymath.org/millennium/p-vs-np/) provides the formal background.
 
-## What happened to the Exponential Time Hypothesis?
+## From a faster SAT algorithm to P = NP?
 
 Recent reports about OpenAI and Anthropic concern a more specific conjecture, the Exponential Time Hypothesis, or ETH.
 
 ETH says that 3-SAT cannot be solved in subexponential time in the number of variables. In standard notation, it rules out a running time of $2^{o(n)}$ up to polynomial input-size factors.
 
-[OpenAI's October 25 preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) claims to refute ETH. The reported results deserve careful scrutiny, including the correspondence between their formal statements and the conventional complexity-theoretic claim.
+[OpenAI's October 25 preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) claims to refute ETH. Its claimed running time for fixed clause width is polynomial in the formula size times $2^{n/(\\log n)^{1/2+o(1)}}$. This is the missing link between the October headlines and the speculation about P versus NP: an assumed exponential barrier may have fallen, but the proposed algorithm is still not polynomial. The reported results deserve careful scrutiny, including the correspondence between their formal statements and the conventional complexity-theoretic claim.
 
 ![Schematic comparison of polynomial, subexponential and exponential growth]({{ '/assets/images/complexity/growth.svg' | relative_url }})
 
@@ -70,9 +83,9 @@ Many lower bounds in fine-grained complexity are conditional on ETH or stronger 
 
 And asymptotic improvement does not necessarily mean practical improvement. A new algorithm may become faster only at input sizes that are far beyond anything we can process.
 
-## A different question about prime numbers
+## Why prime numbers entered the conversation
 
-The Riemann hypothesis is another famous problem, but it concerns a different kind of mathematical structure.
+While the SAT discussion was still unfolding, the November Riemann hypothesis announcement brought prime numbers into the headlines. And prime numbers are also at the heart of the RSA rumors. That makes the connection tempting, although the Riemann hypothesis concerns a different kind of mathematical structure.
 
 Prime numbers are easy to recognize in small examples. Their distribution becomes less obvious as we look at larger intervals.
 
@@ -92,9 +105,9 @@ Recent reports of an AI-assisted proof are especially interesting in the context
 
 Nor is the Riemann hypothesis itself an example of an NP-complete decision problem. It is a statement about infinitely many zeros. A finite formal proof, once supplied, may be mechanically checked; that is not the same as having a polynomial-time procedure for finding proofs of arbitrary mathematical statements.
 
-## Would cryptography collapse?
+## From prime numbers to the RSA rumors
 
-Suppose I multiply two primes:
+Now we can return to the rumors about cryptography. Suppose I multiply two primes:
 
 $$
 53\times61=3233.
@@ -110,7 +123,7 @@ Conversely, P = NP would imply polynomial-time methods for finding witnesses to 
 
 This is why I am cautious about treating a complexity-theory result as an immediate announcement that online banking is no longer secure.
 
-## Why AI is particularly interesting here
+## The common thread: search with a verifier
 
 The recent mathematical work reminds me of the architecture I have been experimenting with in chess. A model proposes something, an external system checks it, and the result guides the next attempt.
 
