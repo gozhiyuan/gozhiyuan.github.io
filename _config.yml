@@ -239,3 +239,16 @@ feed:
 
 include:
   - favicon.ico
+
+# Keep the legacy GitHub Pages exclusions when setting an explicit list.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CNAME
+  - AGENTS.md
+  - CLAUDE.md
