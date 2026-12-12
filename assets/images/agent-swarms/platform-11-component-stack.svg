@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="468" viewBox="0 0 720 468" role="img" aria-labelledby="title desc">
+  <title id="title">The 11-component agent swarm platform stack</title>
+  <desc id="desc">Four horizontal architectural layers group all 11 agent swarm core components: execution and single-agent loop, coordination contracts and isolation, memory skills and write-locked verification, and recovery triggers and observability.</desc>
+  <rect x="1" y="1" width="718" height="466" rx="18" fill="#f5f8f7" stroke="#dce6e6"/>
+  <g fill="#132b37" font-family="system-ui, sans-serif">
+    <text x="360" y="36" font-size="19" text-anchor="middle" font-weight="700">11 Core Components of a Production Agent Swarm Platform</text>
+
+    <!-- Left side bar -->
+    <rect x="18" y="54" width="44" height="366" rx="10" fill="#e4edf8" stroke="#dce6e6"/>
+    <text x="40" y="237" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-90 40 237)" fill="#132b37">Single-agent /goal inside worker nodes</text>
+
+    <!-- Right side bar -->
+    <rect x="658" y="54" width="44" height="366" rx="10" fill="#fffaf0" stroke="#126450" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="680" y="237" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-90 680 237)" fill="#126450">Plan → Inspect &amp; Lock → Run outer loop</text>
+
+    <!-- Tier 4 (Top): Resilience, Triggers & Governance -->
+    <rect x="74" y="54" width="572" height="82" rx="12" fill="#ffffff" stroke="#dce6e6"/>
+    <text x="90" y="76" font-size="12.5" font-weight="700" fill="#45606f">OPERATIONS, TRIGGERS &amp; GOVERNANCE</text>
+    <rect x="90" y="86" width="174" height="38" rx="8" fill="#e4edf8" stroke="#dce6e6"/>
+    <text x="177" y="110" font-size="13" text-anchor="middle" font-weight="700">9. Recovery &amp; Failover</text>
+    <rect x="273" y="86" width="174" height="38" rx="8" fill="#e4edf8" stroke="#dce6e6"/>
+    <text x="360" y="110" font-size="13" text-anchor="middle" font-weight="700">10. Triggers &amp; Schedules</text>
+    <rect x="456" y="86" width="174" height="38" rx="8" fill="#e4edf8" stroke="#dce6e6"/>
+    <text x="543" y="110" font-size="13" text-anchor="middle" font-weight="700">11. Cost &amp; Observability</text>
+
+    <!-- Tier 3: Memory, Skills & Locked Verification -->
+    <rect x="74" y="148" width="572" height="82" rx="12" fill="#ffffff" stroke="#dce6e6"/>
+    <text x="90" y="170" font-size="12.5" font-weight="700" fill="#45606f">CONTEXT, CAPABILITIES &amp; INDEPENDENT GRADING</text>
+    <rect x="90" y="180" width="174" height="38" rx="8" fill="#f9ebd0" stroke="#dce6e6"/>
+    <text x="177" y="204" font-size="13" text-anchor="middle" font-weight="700">6. Memory Tiers</text>
+    <rect x="273" y="180" width="174" height="38" rx="8" fill="#f9ebd0" stroke="#dce6e6"/>
+    <text x="360" y="204" font-size="13" text-anchor="middle" font-weight="700">7. Skills &amp; Discovery</text>
+    <rect x="456" y="180" width="174" height="38" rx="8" fill="#f9ebd0" stroke="#126450" stroke-width="1.5"/>
+    <text x="543" y="204" font-size="13" text-anchor="middle" font-weight="700">8. Locked Verification</text>
+
+    <!-- Tier 2: Coordination, Contracts, Isolation & Messaging -->
+    <rect x="74" y="242" width="572" height="86" rx="12" fill="#ffffff" stroke="#dce6e6"/>
+    <text x="90" y="264" font-size="12.5" font-weight="700" fill="#45606f">SWARM COORDINATION, CONTRACTS &amp; ISOLATION</text>
+    <rect x="90" y="274" width="128" height="40" rx="8" fill="#d6f1e9" stroke="#dce6e6"/>
+    <text x="154" y="298" font-size="13" text-anchor="middle" font-weight="700">2. Coordinator</text>
+    <rect x="227" y="274" width="132" height="40" rx="8" fill="#d6f1e9" stroke="#dce6e6"/>
+    <text x="293" y="298" font-size="13" text-anchor="middle" font-weight="700">3. Task Ledger</text>
+    <rect x="368" y="274" width="128" height="40" rx="8" fill="#d6f1e9" stroke="#dce6e6"/>
+    <text x="432" y="298" font-size="13" text-anchor="middle" font-weight="700">4. Worktrees</text>
+    <rect x="505" y="274" width="125" height="40" rx="8" fill="#d6f1e9" stroke="#dce6e6"/>
+    <text x="567.5" y="298" font-size="13" text-anchor="middle" font-weight="700">5. Messaging</text>
+
+    <!-- Tier 1 (Bottom): Agent Loop & Harness -->
+    <rect x="74" y="340" width="572" height="80" rx="12" fill="#ffffff" stroke="#dce6e6"/>
+    <text x="90" y="362" font-size="12.5" font-weight="700" fill="#45606f">EXECUTION FOUNDATION</text>
+    <rect x="90" y="372" width="540" height="36" rx="8" fill="#d6f1e9" stroke="#dce6e6"/>
+    <text x="360" y="395" font-size="14.5" text-anchor="middle" font-weight="700">1. Agent Loop &amp; Harness (Codex, Claude Code, /goal, Tool Permissions)</text>
+
+    <text x="360" y="446" font-size="13.5" text-anchor="middle" fill="#45606f">Platform-agnostic stack separating worker execution from coordination, state, and locked evaluation.</text>
+  </g>
+</svg>
