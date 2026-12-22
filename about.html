@@ -1,169 +1,108 @@
 ---
 layout: about
 title: About Me
-description: "Leon Liu — expertise in NLP, machine learning, and AI systems, from initial development to production at scale. Explore source-level guides to LLM inference, language modeling, PyTorch foundations, and DeepSeek."
+lang: en
+description: "Leon Liu builds machine learning systems from problem formulation to production. Read about his LLM serving prototype, agent experiments, and published course notes."
 ---
 
-<style>
-    .about-page { --about-border: #dce2e8; --about-surface: #f7f9fb; display: grid; gap: 36px; }
-    .about-page section, .about-page article { min-width: 0; }
-    .post .post-content .about-page h1 { margin: 0 0 12px; }
-    .post .post-content .about-page h2 { margin: 0 0 14px; }
-    .post .post-content .about-page h3 { margin: 0 0 10px; font-size: 1.15em; }
-    .about-page p { margin: 0 0 14px; }
-    .about-page p:last-child { margin-bottom: 0; }
-    .about-hero { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 26px; align-items: start; }
-    .post .post-content .about-hero img { width: 160px; height: auto; max-height: none; border-radius: 12px; margin: 0; }
-    .about-page .about-eyebrow { font-size: .82em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 9px; }
-    .about-page .about-role { font-size: 1.15em; line-height: 1.5; margin-bottom: 16px; }
-    .about-expertise { padding: 24px; border-left: 3px solid #d76732; background: var(--about-surface); border-radius: 0 8px 8px 0; }
-    .about-expertise ul, .about-reading-group ul { margin: 0; padding-left: 20px; }
-    .about-expertise li, .about-reading-group li { margin-bottom: 9px; }
-    .about-expertise li:last-child, .about-reading-group li:last-child { margin-bottom: 0; }
-    .about-topic-nav { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 24px; }
-    .about-topic-nav a { padding: 5px 11px; border: 1px solid var(--about-border); border-radius: 5px; font-size: .9em; }
-    .about-topic-nav a:focus-visible, .about-page a:focus-visible { outline: 2px solid #d76732; outline-offset: 3px; }
-    .about-reading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .about-reading-group { padding: 22px; border: 1px solid var(--about-border); border-radius: 10px; scroll-margin-top: 85px; }
-    .about-reading-group p { font-size: .95em; }
-    .about-reading-group.featured { grid-column: 1 / -1; border-top: 3px solid #d76732; }
-    .about-series-parts { display: block; margin-top: 7px; font-size: .92em; }
-    .about-reading-group .about-series-link { margin-top: 16px; font-size: .9em; }
-    .about-more, .about-personal { padding-top: 24px; border-top: 1px solid var(--about-border); }
-    html[data-theme="dark"] .about-page { --about-border: #3b4149; --about-surface: #1b1f24; }
-    @media (max-width: 720px) {
-        .about-hero, .about-reading-grid { grid-template-columns: 1fr; }
-        .post .post-content .about-hero img { width: 140px; }
-        .about-hero { gap: 20px; }
-        .about-reading-group.featured { grid-column: auto; }
-        .about-expertise, .about-reading-group { padding: 20px; }
-    }
-</style>
-
 <div class="about-page">
-    <section class="about-hero" aria-labelledby="about-name">
-        <div class="about-hero-photo">
-            <img src="{{ '/assets/images/banners/yuanpang.jpg' | relative_url }}" alt="Leon Liu" width="160">
-        </div>
-        <div class="about-hero-intro">
-            <p class="about-eyebrow">Modeling · Language · Systems</p>
-            <h1 id="about-name">Hi, I’m Leon Liu.</h1>
-            <p class="about-role">I bring over a decade of experience in NLP, machine learning, and AI systems.</p>
-            <p>I build ML systems from 0 to 1 and scale them from 1 to 100—from an initial idea and working prototype to production systems that grow with the workload. My work spans model development, data and training pipelines, and infrastructure for training and serving large-scale AI models, including LLMs and multimodal models.</p>
-            <p>This blog brings that perspective to technical explanations. I work through the math, read the source, and trace concrete examples so readers can understand both how a model works and how it runs.</p>
-            <p><a href="https://github.com/gozhiyuan">Find me on GitHub →</a></p>
-        </div>
-    </section>
+  <section class="about-hero" aria-labelledby="about-name">
+    <div class="about-intro">
+      <p class="about-field">Machine learning &amp; AI systems</p>
+      <h1 id="about-name">Hi, I’m Leon Liu.</h1>
+      <p class="about-lead">I build ML systems from the first objective to the live request.</p>
+      <p>I’ve spent over a decade in NLP, machine learning, and AI systems, building and scaling enterprise ML from problem formulation and data pipelines through training, evaluation, deployment, and monitoring. My work spans production MLOps and infrastructure for training and serving LLMs and multimodal models.</p>
+      <p>I built <a href="{% post_url 2026-09-23-jev-decision-models %}#8-juan-implementing-both-mini-sglang-and-nano-vllm">Juan, a candidate-token scoring prototype for two inference engines</a>. In my spare time, I’ve been building a <a href="{% post_url 2026-11-13-chess-ai-understanding %}#trying-to-build-my-own-grandmaster-coach">chess coach that uses engine analysis and checks move legality</a>.</p>
+    </div>
+    <div class="about-connect">
+      <a class="about-contact" href="https://github.com/gozhiyuan">Find me on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <img class="about-portrait" src="{{ '/assets/images/banners/yuanpang-about.jpg' | relative_url }}" alt="Leon Liu" width="600" height="800">
+  </section>
 
-    <section class="about-expertise" aria-labelledby="about-expertise-title">
-        <h2 id="about-expertise-title">What I bring</h2>
+  <nav class="about-jump" aria-label="On this page">
+    <a href="#writing">Selected writing</a>
+    <a href="#course-notes">Course notes</a>
+    <a href="#beyond-work">Beyond work</a>
+  </nav>
+
+  <section id="writing" class="about-section" aria-labelledby="about-writing-title">
+    <h2 id="about-writing-title">Selected writing</h2>
+    <p class="about-section-intro">I read the source, work through the math, and trace what systems do on concrete examples. I’ve also written about <a href="{% post_url 2024-05-01-nlp-evaluation %}">choosing evaluation metrics for NLP tasks</a>.</p>
+    <div class="about-writing-grid">
+      <article id="inference">
+        <h3>Inside an inference engine</h3>
+        <p>I traced how two small serving engines schedule requests, manage cache memory, and distribute inference across GPUs.</p>
         <ul>
-            <li><strong>Modeling and evaluation.</strong> A foundation in machine learning, deep learning, and NLP, with attention to the objective, data, optimization, and how to evaluate whether a model solves the problem.</li>
-            <li><strong>Large-scale AI systems.</strong> Building systems for model training and inference, including data pipelines, training infrastructure, and production serving for LLMs and multimodal models.</li>
-            <li><strong>Depth across models and systems.</strong> My technical focus includes LLM and multimodal architectures, post-training, inference engines, and the tradeoffs between model quality, latency, memory, and compute.</li>
-            <li><strong>Making complex ideas understandable.</strong> Source-grounded walkthroughs with code, worked examples, and diagrams that connect mathematical ideas to implementation.</li>
+          <li><a href="{% post_url 2026-09-11-nanovllm-03 %}">nano-vLLM’s Qwen3 forward pass and tensor parallelism</a></li>
+          <li><a href="{% post_url 2026-11-01-minisglang-04 %}">Mini-SGLang’s attention, KV cache, and CUDA graphs</a></li>
         </ul>
-    </section>
+      </article>
+      <article id="reinforcement-learning">
+        <h3>Training and reinforcement learning</h3>
+        <p>My study notes cover LLM training, from partitioning work across accelerators to coordinating rollouts, rewards, and policy updates in reinforcement learning systems.</p>
+        <ul>
+          <li><a href="{% post_url 2025-09-06-stanford-llm-07 %}">Distributed training with data, tensor, and pipeline parallelism</a></li>
+          <li><a id="deepseek" href="{% post_url 2025-03-01-deepseek-reasoning-model %}">How DeepSeek-R1 uses reinforcement learning for reasoning</a></li>
+          <li><a href="{% post_url 2025-10-20-stanford-llm-17 %}">A worked example of the GRPO training loop</a></li>
+        </ul>
+      </article>
+      <article id="agents">
+        <h3>Agent development and coordination</h3>
+        <p>I write about the software around model calls, including tool interfaces, persistent state, and how multi-agent systems hand off work and verify results.</p>
+        <ul>
+          <li><a href="{% post_url 2026-05-25-harness-engineering-03 %}">Agent lifecycles and multi-agent orchestration</a></li>
+          <li><a href="{% post_url 2026-07-01-harness-engineering-05 %}">How long-running agent systems use memory and feedback</a></li>
+        </ul>
+      </article>
+      <article>
+        <h3>Multimodal models and world models</h3>
+        <p>I study how systems connect language to perception and action. I’m especially interested in voice and video interfaces, and in world models that predict what might happen after an action.</p>
+        <ul>
+          <li><a href="{% post_url 2024-10-25-mit-tinyml-12 %}#-advanced-topics-multimodal-llms">How multimodal LLMs connect visual inputs and language</a></li>
+          <li><a href="{% post_url 2026-05-06-robot-learning-evolution %}">From imitation learning to world models in robotics</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="about-exploration"><strong>What I’m exploring now.</strong> Recursive self-improvement (RSI) asks whether AI systems can help produce more capable successors that can improve the next generation in turn. I’m interested in how independent evaluations could show that each cycle produces a real improvement.</p>
+  </section>
 
-    <section class="about-reading" aria-labelledby="about-reading-title">
-        <h2 id="about-reading-title">Explore my writing</h2>
-        <p>The articles are organized around a connected set of questions: how do we build models, train and improve them, and serve them efficiently? Start with a topic below, then follow its series from foundations to implementation.</p>
-        <nav class="about-topic-nav" aria-label="Browse writing by topic">
-            <a href="#inference">LLM inference</a>
-            <a href="#llm-from-scratch">LLMs from scratch</a>
-            <a href="#pytorch-foundations">PyTorch foundations</a>
-            <a href="#deepseek">DeepSeek</a>
-            <a href="#reinforcement-learning">RL &amp; post-training</a>
-            <a href="#gpu-systems">GPUs &amp; efficiency</a>
-            <a href="#agents">AI agents</a>
-        </nav>
-
-        <div class="about-reading-grid">
-            <article class="about-reading-group featured" id="inference">
-                <p class="about-eyebrow">Featured · Two four-part series</p>
-                <h3>LLM inference: read the engine, follow the request</h3>
-                <p>Walk through nano-vLLM and Mini-SGLang from a request to GPU execution: scheduling, prefill and decode, KV-cache allocation, prefix reuse, tensor parallelism, and CUDA graphs.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2026-09-06-nanovllm-01 %}"><strong>nano-vLLM, Parts 1–4</strong></a> — begin with the scheduler, then follow cache addresses, Qwen3 execution, and the whole engine.
-                        <span class="about-series-parts">Continue: <a href="{{ site.baseurl }}{% post_url 2026-09-09-nanovllm-02 %}">Part 2</a> · <a href="{{ site.baseurl }}{% post_url 2026-09-11-nanovllm-03 %}">Part 3</a> · <a href="{{ site.baseurl }}{% post_url 2026-09-11-nanovllm-04 %}">Part 4</a></span></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2026-09-12-minisglang-01 %}"><strong>Mini-SGLang, Parts 1–4</strong></a> — trace the serving architecture, overlap scheduling, radix-prefix reuse, and the Engine forward pass.
-                        <span class="about-series-parts">Continue: <a href="{{ site.baseurl }}{% post_url 2026-09-19-minisglang-02 %}">Part 2</a> · <a href="{{ site.baseurl }}{% post_url 2026-09-25-minisglang-03 %}">Part 3</a> · <a href="{{ site.baseurl }}{% post_url 2026-11-01-minisglang-04 %}">Part 4</a></span></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-09-23-stanford-llm-11 %}">Modern LLM inference</a> — the broader picture of workloads, bottlenecks, and optimization.</li>
-                </ul>
-            </article>
-
-            <article class="about-reading-group" id="llm-from-scratch">
-                <h3>Build an LLM from scratch</h3>
-                <p>My notes on Stanford’s language-modeling course connect tokenization and Transformer design with resource accounting, distributed training, scaling, data, evaluation, and alignment.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-05-04-stanford-llm-01 %}">Start with language modeling and tokenization</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-08-02-stanford-llm-03 %}">Architectures and hyperparameters</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-09-06-stanford-llm-07 %}">Training parallelism</a></li>
-                </ul>
-                <p class="about-series-link"><a href="{{ '/tags.html' | relative_url }}#Stanford-LLM-From-Scratch-2025">Browse the full lecture series →</a></p>
-            </article>
-
-            <article class="about-reading-group" id="pytorch-foundations">
-                <h3>PyTorch &amp; deep learning foundations</h3>
-                <p>Understand what a deep learning framework does under the hood. These CMU Deep Learning Systems notes build a small framework and explain autograd, modules, optimization, and neural-network implementations in NumPy and PyTorch.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2022-10-09-cmu-dlsys-04 %}">Automatic differentiation</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2022-10-10-cmu-dlsys-05 %}">Build your own deep learning library</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2022-12-02-cmu-dlsys-18 %}">Implement a Transformer with NumPy and PyTorch</a></li>
-                </ul>
-                <p class="about-series-link"><a href="{{ '/tags.html' | relative_url }}#CMU-Deep-Learning-Systems-2022">Browse the systems lecture series →</a></p>
-            </article>
-
-            <article class="about-reading-group" id="deepseek">
-                <h3>DeepSeek: architecture &amp; reasoning</h3>
-                <p>Read the ideas behind DeepSeek’s base and reasoning models, with paper walkthroughs and implementation examples connecting model architecture to training choices.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-03-01-deepseek-base-model %}">Base models: DeepSeek LLM, MoE, V2, and V3</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-03-01-deepseek-reasoning-model %}">Reasoning models: the path to DeepSeek-R1</a></li>
-                </ul>
-            </article>
-
-            <article class="about-reading-group" id="reinforcement-learning">
-                <h3>Reinforcement learning &amp; LLM post-training</h3>
-                <p>Follow the connection from value functions and policy gradients to actor–critic methods, PPO, GRPO, and aligning language models.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2023-06-05-shusen-reinforcement-learning-01 %}">Start with reinforcement learning basics</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-10-10-llm-rl-01 %}">From RL fundamentals to PPO and GRPO in LLMs</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-10-03-stanford-llm-15 %}">SFT and RLHF</a> · <a href="{{ site.baseurl }}{% post_url 2025-10-20-stanford-llm-17 %}">GRPO implementation</a></li>
-                </ul>
-            </article>
-
-            <article class="about-reading-group" id="gpu-systems">
-                <h3>GPU programming &amp; efficient ML systems</h3>
-                <p>Connect model computation to hardware: GPU memory and execution, coalescing, tiling, Triton kernels, quantization, and deployment constraints.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-08-05-stanford-llm-05 %}">GPUs for deep learning</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2022-10-30-cmu-dlsys-12 %}">GPU acceleration and tiling</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2025-09-10-triton-introduction %}">Triton programming</a></li>
-                </ul>
-                <p class="about-series-link"><a href="{{ '/tags.html' | relative_url }}#MIT-TinyML-and-Efficient-Deep-Learning-2024">Explore efficient deep learning and TinyML →</a></p>
-            </article>
-
-            <article class="about-reading-group" id="agents">
-                <h3>AI agents &amp; harness engineering</h3>
-                <p>Look beyond the model call to the software that supports an agent: execution environments, tool interfaces, orchestration, context, and memory.</p>
-                <ul>
-                    <li><a href="{{ site.baseurl }}{% post_url 2024-11-01-ucb-llm-agent-02 %}">LLM agents: an introduction</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2026-05-23-harness-engineering-01 %}">Agent Harness Engineering, Parts 1–5</a></li>
-                    <li><a href="{{ site.baseurl }}{% post_url 2026-07-01-harness-engineering-05 %}">How the pieces fit in real agent systems</a></li>
-                </ul>
-            </article>
+  <section id="course-notes" class="about-section" aria-labelledby="about-courses-title">
+    <h2 id="about-courses-title">Course notes</h2>
+    <p class="about-section-intro">I use these courses to work through ideas from first principles. Expand a course for takeaways and links to my published notes.</p>
+    <div class="about-courses">
+      {% for course in site.data.about_courses %}
+      <details id="{{ course.id | escape }}">
+        <summary>
+          <span class="about-course-name">{{ course.title | escape }}</span>
+          <span class="about-course-count">{{ course.lectures.size }} {% if course.lectures.size == 1 %}lecture{% else %}lectures{% endif %}</span>
+          <span class="about-disclosure" aria-hidden="true"></span>
+        </summary>
+        <div class="about-course-body">
+          <p>{{ course.synthesis | escape }}</p>
+          <ul class="about-lectures">
+            {% for lecture in course.lectures %}
+            {% assign source_path = lecture.post | prepend: '_posts/' | append: '.md' %}
+            {% assign source = site.posts | find: 'path', source_path %}
+            <li>
+              <a href="{{ source.url | relative_url }}{% if lecture.anchor %}#{{ lecture.anchor | escape }}{% endif %}">{{ lecture.title | escape }}</a>
+              <p>{{ lecture.takeaway | escape }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+          {% if course.related_post %}
+          {% assign related_path = course.related_post | prepend: '_posts/' | append: '.md' %}
+          {% assign related = site.posts | find: 'path', related_path %}
+          <p class="about-course-related">Assignment walkthrough <a href="{{ related.url | relative_url }}">{{ course.related_title | escape }}</a></p>
+          {% endif %}
         </div>
-    </section>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
 
-    <section class="about-more" aria-labelledby="about-more-title">
-        <h2 id="about-more-title">A broader modeling perspective</h2>
-        <p>I also write about <a href="{{ site.baseurl }}{% post_url 2024-05-01-nlp-evaluation %}">NLP evaluation</a>, <a href="{{ site.baseurl }}{% post_url 2024-02-01-recommender-system-01 %}">recommender systems</a>, <a href="{{ site.baseurl }}{% post_url 2023-03-01-mit-distributed-systems-01 %}">distributed systems</a>, and <a href="{{ site.baseurl }}{% post_url 2026-05-06-robot-learning-evolution %}">robot learning</a>. The common thread is understanding the model, the evidence behind it, and the engineering needed to put it to work.</p>
-        <p>Some articles are original code walkthroughs; others are study notes built around courses and papers. I aim to make each one useful to engineers moving from a high-level idea to the details that determine its behavior.</p>
-    </section>
-
-    <section class="about-personal" aria-labelledby="about-personal-title">
-        <h2 id="about-personal-title">Beyond work</h2>
-        <p>Outside AI, I enjoy sports, music, photography, and travel. The photos on this blog come from my <a href="https://unsplash.com/@yuanpangwa" target="_blank" rel="noopener noreferrer">Unsplash</a> and <a href="https://www.pexels.com/@yuanpang-wa-406313444/" target="_blank" rel="noopener noreferrer">Pexels</a> pages.</p>
-    </section>
+  <section id="beyond-work" class="about-section" aria-labelledby="about-personal-title">
+    <h2 id="about-personal-title">Beyond work</h2>
+    <p>I also go by Zhiyuan or Yuanpang. Outside AI, I enjoy sports, music, photography, and travel. The photos on this blog come from my <a href="https://unsplash.com/@yuanpangwa">Unsplash</a> and <a href="https://www.pexels.com/@yuanpang-wa-406313444/">Pexels</a> pages.</p>
+  </section>
 </div>

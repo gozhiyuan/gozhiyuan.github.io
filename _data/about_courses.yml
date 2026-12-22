@@ -1,0 +1,464 @@
+# Each entry links to the relevant published note, with section anchors for combined posts.
+- id: llm-from-scratch
+  title: Stanford · Language Modeling from Scratch (CS336, 2025)
+  synthesis: These notes follow a language model from a byte-level tokenizer through architecture, GPU kernels, distributed training, data, inference, evaluation, and post-training.
+  related_post: 2025-09-10-triton-introduction
+  related_title: Implementing a weighted-sum kernel in Triton
+  lectures:
+    - title: Lecture 1 · Tokenization
+      post: 2025-05-04-stanford-llm-01
+      takeaway: Byte-pair encoding starts with bytes and learns frequent merges, trading vocabulary size against sequence length.
+    - title: Lecture 2 · Resource accounting
+      post: 2025-05-04-stanford-llm-02
+      takeaway: Count parameters, gradients, optimizer state, and activations separately to see what a training run must fit in memory.
+    - title: Lecture 3 · Architecture and hyperparameters
+      post: 2025-08-02-stanford-llm-03
+      takeaway: Grouped-query attention shares key and value heads across query groups to shrink the decoding cache.
+    - title: Lecture 4 · Mixture of experts
+      post: 2025-08-03-stanford-llm-04
+      takeaway: Top-k routing increases total parameter capacity at a fixed active compute cost, with load balancing and communication as new constraints.
+    - title: Lecture 5 · GPUs
+      post: 2025-08-05-stanford-llm-05
+      takeaway: Use arithmetic intensity and the roofline model to tell when reducing memory traffic will help more than adding compute.
+    - title: Lecture 6 · GPU kernels and Triton
+      post: 2025-08-06-stanford-llm-06
+      takeaway: Fusing operations can keep intermediates on chip and avoid round trips to GPU memory.
+    - title: Lecture 7 · Training parallelism
+      post: 2025-09-06-stanford-llm-07
+      takeaway: Data parallelism synchronizes gradients, while tensor and pipeline parallelism partition model work and move activations.
+    - title: Lecture 9 · Scaling laws
+      post: 2025-09-20-stanford-llm-09
+      takeaway: Fit loss across runs that vary model size and data together to estimate how to spend a fixed compute budget.
+    - title: Lecture 10 · Inference
+      post: 2025-09-23-stanford-llm-11
+      takeaway: Prefill and decode stress different resources, so batching and cache design shape latency and throughput in different ways.
+    - title: Lecture 11 · Scaling laws in practice
+      post: 2025-09-20-stanford-llm-10
+      takeaway: Maximal update parametrization is designed to make choices such as learning rate transfer from narrower models to wider ones.
+    - title: Lecture 12 · Evaluation
+      post: 2025-09-24-stanford-llm-12
+      takeaway: Perplexity measures next-token prediction. Task and agent benchmarks test the capabilities the application actually needs.
+    - title: Lecture 13 · Training data
+      post: 2025-09-29-stanford-llm-13
+      takeaway: Pretraining, mid-training, and post-training draw on different data mixes because they target different capabilities and behaviors.
+    - title: Lecture 14 · Filtering and deduplication
+      post: 2025-09-29-stanford-llm-14
+      takeaway: Exact matching catches identical documents, while shingling and MinHash help find near duplicates at corpus scale.
+    - title: Lecture 15 · Supervised fine-tuning and preference learning
+      post: 2025-10-03-stanford-llm-15
+      takeaway: Demonstrations teach a model what a good response looks like, while preference comparisons provide evidence for choosing among responses.
+    - title: Lecture 16 · Reinforcement learning for language models
+      post: 2025-10-15-stanford-llm-16
+      takeaway: A verifier can supply a direct reward on tasks with checkable answers, as in reinforcement learning with verifiable rewards.
+    - title: Lecture 17 · GRPO implementation
+      post: 2025-10-20-stanford-llm-17
+      takeaway: GRPO estimates advantages by comparing completions for the same prompt and distinguishes the rollout policy from the reference model.
+
+- id: gpu-systems
+  title: MIT · TinyML and Efficient Deep Learning (6.5940, 2024)
+  synthesis: From pruning to distributed training, these notes ask how architecture, kernels, and hardware can be designed together to meet memory, latency, and energy constraints.
+  lectures:
+    - title: Lecture 1 · Efficient deep learning
+      post: 2024-09-05-mit-tinyml-01
+      takeaway: Moving parameters and activations is a major system cost, which makes memory traffic a target for model and hardware co-design.
+    - title: Lecture 2 · Neural network operations and cost
+      post: 2024-09-10-mit-tinyml-02
+      takeaway: Work out tensor dimensions, operation counts, and memory access for each layer before using FLOPs to compare architectures.
+    - title: Lecture 3 · Pruning and sparsity I
+      post: 2024-09-17-mit-tinyml-03
+      anchor: part-i-intro
+      takeaway: Layers tolerate different pruning ratios, so measure sensitivity and fine-tune after removing weights or channels.
+    - title: Lecture 4 · Pruning and sparsity II
+      post: 2024-09-17-mit-tinyml-03
+      anchor: "-nvidia-tensor-cores-mn-sparsity"
+      takeaway: A pattern like two nonzero weights per four lets supported hardware skip work without the irregular access of arbitrary sparsity.
+    - title: Lecture 5 · Quantization I
+      post: 2024-09-25-mit-tinyml-05
+      takeaway: Compare a learned codebook with linear scale-and-zero-point quantization, which can use efficient integer arithmetic.
+    - title: Lecture 6 · Quantization II
+      post: 2024-09-30-mit-tinyml-06
+      takeaway: Per-channel ranges and clipping allocate low-precision levels where they matter, while quantization-aware training lets weights adapt to rounding.
+    - title: Lecture 7 · Neural architecture search I
+      post: 2024-10-02-mit-tinyml-07
+      anchor: neural-architecture-search
+      takeaway: A search space defines which operators and blocks can vary, and target-device latency can guide choices that FLOPs alone miss.
+    - title: Lecture 8 · Neural architecture search II
+      post: 2024-10-02-mit-tinyml-07
+      anchor: once-for-all-ofa-network-overview-
+      takeaway: Train a Once-for-All supernetwork once, then use an efficiency predictor to choose a subnetwork for a device.
+    - title: Lecture 9 · Knowledge distillation
+      post: 2024-10-09-mit-tinyml-09
+      takeaway: A small student can learn from a teacher’s soft logits or intermediate feature maps in addition to labels.
+    - title: Lecture 10 · MCUNet
+      post: 2024-10-20-mit-tinyml-10
+      takeaway: Patch-based execution lowers the peak activation footprint of early layers so inference can fit in microcontroller memory.
+    - title: Lecture 11 · TinyEngine
+      post: 2024-10-21-mit-tinyml-11
+      takeaway: Model-specific code generation and in-place depthwise convolution help cut memory use during edge inference.
+    - title: Lecture 12 · Transformers and LLMs
+      post: 2024-10-25-mit-tinyml-12
+      takeaway: A multimodal Transformer can bring visual information into the language model through cross-attention or through tokens in the input.
+    - title: Lecture 13 · Efficient LLM deployment
+      post: 2024-10-27-mit-tinyml-13
+      takeaway: Paged KV caches allocate storage in blocks as sequences grow, reducing memory waste under variable request lengths.
+    - title: Lecture 14 · LLM post-training and multimodality
+      post: 2024-10-29-mit-tinyml-14
+      takeaway: Low-rank adapters learn a compact weight update while the base model stays frozen, reducing the parameters needed for adaptation.
+    - title: Lecture 15 · Long-context LLMs
+      post: 2024-11-02-mit-tinyml-15
+      takeaway: DuoAttention keeps long histories for retrieval heads and shorter windows for streaming heads to limit KV cache growth.
+    - title: Lecture 16 · Vision Transformers
+      post: 2024-11-03-mit-tinyml-16
+      takeaway: Image patches become tokens, so finer patches increase the sequence length and the cost of full attention.
+    - title: Lecture 17 · Efficient GANs, video, and point clouds
+      post: 2024-11-10-mit-tinyml-17
+      takeaway: Temporal shift modules exchange channels across adjacent frames to model motion with mostly 2D computation.
+    - title: Lecture 18 · Diffusion models
+      post: 2024-11-15-mit-tinyml-18
+      takeaway: Latent diffusion reduces the cost per denoising step by working in a compressed representation of the image.
+    - title: Lecture 19 · Distributed training I
+      post: 2024-11-20-mit-tinyml-19
+      takeaway: ZeRO and fully sharded data parallelism save memory by distributing training state across data-parallel workers.
+    - title: Lecture 20 · Distributed training II
+      post: 2024-11-21-mit-tinyml-20
+      takeaway: Gradient compression targets bandwidth, while delaying some synchronization can overlap communication with computation.
+    - title: Lecture 21 · On-device training
+      post: 2024-11-28-mit-tinyml-21
+      takeaway: Updating selected parameters and skipping some backpropagation can make local adaptation fit a small memory budget.
+    - title: Lecture 22 · Quantum machine learning I
+      post: 2024-11-30-mit-tinyml-22
+      anchor: "-key-themes-and-ideas"
+      takeaway: Gates manipulate qubit states before measurement, and device noise and connectivity constrain the circuits that can run reliably.
+    - title: Lecture 23 · Quantum machine learning II
+      post: 2024-11-30-mit-tinyml-22
+      anchor: "-quantum-architecture-search-qnas"
+      takeaway: Quantum architecture search can train an overcomplete circuit and search its subcircuits for ones that behave better under device noise.
+
+- id: pytorch-foundations
+  title: CMU · Deep Learning Systems (10-414/714, 2022)
+  synthesis: These notes build up the mechanics of a PyTorch-style framework, from manual gradients and automatic differentiation to model layers and hardware-aware kernels.
+  lectures:
+    - title: Lecture 1 · Why deep learning systems
+      post: 2022-10-01-cmu-dlsys-01
+      takeaway: Framework abstractions connect the math of learning to the execution needed to make models usable at scale.
+    - title: Lecture 2 · Softmax regression
+      post: 2022-10-02-cmu-dlsys-02
+      takeaway: A multiclass softmax gradient is the input transpose applied to predicted probabilities minus one-hot labels.
+    - title: Lecture 3 · Manual neural networks and backpropagation
+      post: 2022-10-03-cmu-dlsys-03
+      takeaway: Nonlinear hidden layers learn features, and backpropagation reuses intermediate gradients as it moves from the loss through those layers.
+    - title: Lecture 4 · Automatic differentiation
+      post: 2022-10-09-cmu-dlsys-04
+      takeaway: Reverse-mode differentiation traverses the computation graph backward and sums contributions at nodes used by multiple operations.
+    - title: Lecture 5 · Implementing automatic differentiation
+      post: 2022-10-10-cmu-dlsys-05
+      takeaway: A Needle tensor can retain its operation and inputs, giving the backward pass the graph it needs to apply each local gradient rule.
+    - title: Lecture 6 · Optimization and initialization
+      post: 2022-10-15-cmu-dlsys-06
+      takeaway: Initialization should control how activation and gradient scales change across layers, while Adam adapts the step size using gradient moments.
+    - title: Lecture 7 · Framework abstractions
+      post: 2022-10-18-cmu-dlsys-07
+      takeaway: Composable modules expose reusable units for modeling, while an optimizer can operate on their registered parameters.
+    - title: Lecture 8 · Implementing a neural network library
+      post: 2022-10-21-cmu-dlsys-09
+      takeaway: Following parameters through nested modules lets a small library collect the weight tensors it needs for an optimizer step.
+    - title: Lecture 9 · Normalization and regularization
+      post: 2022-10-20-cmu-dlsys-08
+      takeaway: Batch normalization uses batch statistics during training, whereas dropout introduces stochastic masking and changes behavior at evaluation.
+    - title: Lecture 10 · Differentiating convolution
+      post: 2022-10-22-cmu-dlsys-10
+      takeaway: Weight sharing makes a convolution economical and requires its backward pass to accumulate updates from every spatial use of a filter.
+    - title: Lecture 11 · Hardware acceleration
+      post: 2022-10-25-cmu-dlsys-11
+      takeaway: Cache blocking brings useful matrix tiles into a working set that fits on chip and reuses them before loading the next tiles.
+    - title: Lecture 12 · GPU acceleration
+      post: 2022-10-30-cmu-dlsys-12
+      takeaway: Stage matrix tiles in shared memory, then reuse values in registers to reduce costly global-memory reads.
+    - title: Lecture 14 · Implementing convolution
+      post: 2022-11-04-cmu-dlsys-14
+      takeaway: Im2col flattens sliding input patches so convolution can use an optimized matrix multiply, at the cost of a larger intermediate.
+    - title: Lecture 16 · Generative adversarial networks
+      post: 2022-12-08-cmu-dlsys-20
+      anchor: "-key-themes-and-concepts"
+      takeaway: A GAN’s discriminator provides a learned training signal by distinguishing generated samples from real examples.
+    - title: Lecture 17 · Implementing a GAN
+      post: 2022-12-08-cmu-dlsys-20
+      anchor: "-code-implementation-from-lecture-17-and-notebook"
+      takeaway: Alternating updates trains the discriminator on real and generated samples, then uses its feedback to train the generator.
+    - title: Lecture 18 · Recurrent sequence models
+      post: 2022-11-23-cmu-dlsys-15
+      takeaway: LSTM gates control how information moves through recurrent state and help preserve gradients over longer sequences.
+    - title: Lecture 19 · Implementing an LSTM
+      post: 2022-11-24-cmu-dlsys-16
+      takeaway: A batched NumPy LSTM can be checked against PyTorch by copying parameters and comparing each sequence output and final state.
+    - title: Lecture 20 · Transformers and autoregression
+      post: 2022-12-02-cmu-dlsys-17
+      takeaway: Causal self-attention masks future positions so training can compute all positions together while preserving autoregressive prediction.
+    - title: Lecture 21 · Implementing a Transformer
+      post: 2022-12-02-cmu-dlsys-18
+      takeaway: Following the reshape into attention heads and back to the embedding dimension makes the NumPy and PyTorch implementations comparable.
+
+- id: berkeley-deep-rl
+  title: UC Berkeley · Deep Reinforcement Learning (CS285, 2023)
+  synthesis: These notes move from imitation and trial-and-error learning to policy gradients, actor–critic training, and the stability problems that arise in deep Q-learning.
+  lectures:
+    - title: Lecture 1 · Why deep reinforcement learning
+      post: 2023-09-01-ucb-reinforcement-learning-01
+      takeaway: Reinforcement learning can improve behavior using outcomes from interaction when a labeled example of the right action is unavailable.
+    - title: Lecture 2 · Imitation learning
+      post: 2023-09-01-ucb-reinforcement-learning-02
+      takeaway: DAgger asks an expert to label states visited by the learner, helping it recover from the compounding errors of behavior cloning.
+    - title: Lecture 4 · Reinforcement learning formalism
+      post: 2023-11-20-ucb-reinforcement-learning-03
+      takeaway: A policy induces a distribution over trajectories, and its objective averages returns over that distribution.
+    - title: Lecture 5 · Policy gradients
+      post: 2023-11-21-ucb-reinforcement-learning-05
+      takeaway: Reward-to-go drops rewards that happened before an action, and state-dependent baselines reduce variance without biasing the gradient.
+    - title: Lecture 6 · Actor–critic algorithms
+      post: 2023-11-22-ucb-reinforcement-learning-06
+      takeaway: A learned critic estimates advantages for the actor, exchanging some bias from bootstrapping for lower variance.
+    - title: Lecture 7 · Value function methods
+      post: 2023-11-23-ucb-reinforcement-learning-07
+      takeaway: Fitted Q-iteration turns Bellman backups from sampled transitions into regression targets, with approximation changing the stability of the tabular update.
+    - title: Lecture 8 · Deep Q-learning
+      post: 2023-11-23-ucb-reinforcement-learning-08
+      takeaway: Replay reduces correlations between samples, target networks slow down target drift, and Double Q-learning separates action selection from evaluation.
+
+- id: shusen-deep-rl
+  title: Shusen Wang · Deep Reinforcement Learning
+  synthesis: This short video series builds intuition from the agent–environment loop up through value learning, policy learning, and self-play with search.
+  lectures:
+    - title: Lecture 1 · Reinforcement learning basics
+      post: 2023-06-05-shusen-reinforcement-learning-01
+      takeaway: A reward is immediate feedback, while a value function averages discounted future rewards over possible trajectories under a policy.
+    - title: Lecture 2 · Value-based learning
+      post: 2023-06-05-shusen-reinforcement-learning-02
+      takeaway: A deep Q-network learns from a one-step reward plus a bootstrapped estimate of the best action at the next state.
+    - title: Lecture 3 · Policy-based learning
+      post: 2023-06-05-shusen-reinforcement-learning-03
+      takeaway: A policy network outputs an action distribution, and REINFORCE weights the sampled action’s log-probability gradient by its observed return.
+    - title: Lecture 4 · Actor–critic methods
+      post: 2023-06-05-shusen-reinforcement-learning-04
+      takeaway: The actor chooses an action, and the critic’s value estimate helps determine how to update the policy after seeing the outcome.
+    - title: Lecture 5 · AlphaGo and self-play
+      post: 2023-06-07-shusen-reinforcement-learning-05
+      takeaway: AlphaZero learns from self-play, using search to improve the policy targets and game outcomes to train the value prediction.
+
+- id: berkeley-llm-agents
+  title: UC Berkeley · Large Language Model Agents (CS194/294-196, 2024)
+  synthesis: My published note traces the shift from answering a question in one pass to taking actions, observing their effects, and carrying information across steps.
+  lectures:
+    - title: Lecture 2 · A brief history of LLM agents
+      post: 2024-11-01-ucb-llm-agent-02
+      takeaway: ReAct interleaves reasoning with tool actions and brings observations back into the next decision.
+
+- id: cmu-robot-learning
+  title: CMU · Introduction to Robot Learning (16-831, 2024)
+  synthesis: These notes connect the limits of collecting data on physical robots to sequential decision-making, learning from experts, and generating action trajectories.
+  lectures:
+    - title: Lecture 1 · What makes robot learning hard
+      post: 2025-05-01-cmu-robotics-intro-01
+      takeaway: Physical data collection is slow and task-specific, and each action changes the state that a robot must respond to next.
+    - title: Lecture 2 · Robot learning overview
+      post: 2025-05-01-cmu-robotics-intro-02
+      takeaway: Embodied intelligence depends on perception and action in a physical feedback loop, where apparently simple motor skills can be difficult to learn.
+    - title: Lecture 5 · MDPs and imitation learning
+      post: 2025-05-02-cmu-robotics-intro-05
+      takeaway: Imitation can suffer when the learner visits states outside its demonstration data, especially when a robot’s observations only partially reveal the state.
+    - title: Lecture 6 · Privileged teachers and diffusion policies
+      post: 2025-05-03-cmu-robotics-intro-06
+      takeaway: A privileged teacher can train a deployable student, while a diffusion policy can model several plausible action sequences for the same observation.
+
+- id: mit-manipulation
+  title: MIT · Robotic Manipulation (6.4210, 2023)
+  synthesis: Starting with hardware and coordinate frames, these notes work through the trajectory and joint commands that turn a pick-and-place plan into robot motion.
+  lectures:
+    - title: Lecture 1 · Anatomy of a manipulation system
+      post: 2023-10-01-mit-robotic-manipulation-01
+      takeaway: Manipulation requires perception, planning, and control to work together when contact changes the forces and possible motions.
+    - title: Lecture 2 · Robot hardware
+      post: 2023-10-04-mit-robotic-manipulation-02
+      takeaway: The arm and gripper determine what can be manipulated, and Drake’s MultibodyPlant represents their joints, bodies, and contact in simulation.
+    - title: Lecture 3 · Kinematics and trajectories
+      post: 2023-10-10-mit-robotic-manipulation-03
+      takeaway: Frame transforms turn object-relative grasp poses into world-frame waypoints for a pick-and-place trajectory.
+    - title: Lecture 4 · Differential kinematics
+      post: 2023-10-11-mit-robotic-manipulation-04
+      takeaway: The Jacobian maps joint rates to gripper velocity, and its pseudoinverse gives a least-squares joint velocity for a desired gripper motion.
+    - title: Lecture 5 · Differential kinematics via optimization
+      post: 2023-10-12-mit-robotic-manipulation-05
+      takeaway: A constrained optimization can track gripper motion while enforcing joint limits and using remaining freedom to center joints.
+
+- id: mit-distributed-systems
+  title: MIT · Distributed Systems (6.824, 2021)
+  synthesis: My published introduction uses MapReduce to connect parallel processing to fault tolerance, data locality, and coordination.
+  lectures:
+    - title: Lecture 1 · Introduction and MapReduce
+      post: 2023-03-01-mit-distributed-systems-01
+      takeaway: MapReduce places work near input data where possible, reassigns failed tasks, and groups intermediate keys for the reducers.
+
+- id: mit-tinyml-2023
+  title: MIT · TinyML and Efficient Deep Learning (6.5940, 2023)
+  synthesis: My quantization guide draws on three lectures from this offering, connecting numeric formats and quantization-aware training to low-precision LLM inference.
+  lectures:
+    - title: Lecture 5 · Quantization I
+      post: 2024-06-01-quantization-introduction
+      anchor: linear-quantization
+      takeaway: Linear quantization uses a scale and zero point to map a floating-point range onto representable integers.
+    - title: Lecture 6 · Quantization II
+      post: 2024-06-01-quantization-introduction
+      anchor: quantization-aware-training-qat
+      takeaway: Quantization-aware training simulates rounding in the forward pass, giving weights a chance to adapt before deployment.
+    - title: Lecture 13 · Transformer and LLM II
+      post: 2024-06-01-quantization-introduction
+      anchor: quantization-for-llms
+      takeaway: SmoothQuant rescales weights and activations together to make activation outliers easier to represent in low precision.
+
+- id: recommender-systems
+  title: Shusen Wang · Industrial Recommender Systems
+  synthesis: These notes follow the decision pipeline from candidate retrieval and ranking to reranking, experiments, and the signals used to improve recommendations in production.
+  lectures:
+    - title: Basics 1 · Recommendation objectives
+      post: 2024-02-01-recommender-system-01
+      anchor: 1-what-a-recommender-system-optimizes
+      takeaway: Clicks are easy to collect, while completion, sharing, and other downstream actions can signal a stronger preference.
+    - title: Basics 2 · The recommendation pipeline
+      post: 2024-02-01-recommender-system-01
+      anchor: 3-the-industrial-recommendation-pipeline
+      takeaway: Retrieval narrows the catalog, coarse and fine rankers spend progressively more compute, and reranking adjusts the final set.
+    - title: Basics 3 · Online A/B tests
+      post: 2024-02-01-recommender-system-01
+      anchor: 4-ab-testing-in-recommendation-systems
+      takeaway: Random buckets and guardrail metrics help determine whether a lift in one behavior comes at a cost elsewhere.
+    - title: Retrieval 1 · Item-based collaborative filtering
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_01-item-based-collaborative-filtering-itemcf"
+      takeaway: Combine each user’s interaction history with an item-to-item similarity index to retrieve related candidates quickly.
+    - title: Retrieval 3 · User-based collaborative filtering
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_03-user-based-collaborative-filtering-usercf"
+      takeaway: Find users with overlapping histories and downweight very popular items so ubiquitous clicks carry less similarity signal.
+    - title: Retrieval 5 · Matrix factorization and nearest neighbors
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_05-matrix-factorization--dual-tower-models-for-recall"
+      takeaway: Embedding users and items in a shared space makes approximate nearest-neighbor search a practical way to retrieve candidates.
+    - title: Retrieval 6 · Training two-tower models
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_06-training-dual-tower-models-for-recall"
+      takeaway: Separate user and item encoders let the loss shape both representations while keeping item embeddings reusable at serving time.
+    - title: Retrieval 7 · Sampling positives and negatives
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_07-handling-positive--negative-samples"
+      takeaway: Hard negatives drawn from retrieved candidates teach distinctions that easy random negatives rarely expose.
+    - title: Retrieval 8 · Serving two-tower models
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_08-online-recall--model-updating"
+      takeaway: Precompute item embeddings, then encode the user online and query the item index at request time.
+    - title: Retrieval 9 · Self-supervised learning
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_09-enhancing-dual-tower-models-with-self-supervised-learning"
+      takeaway: Feature masking can teach a tower to produce useful representations even when a long-tail item has little interaction data.
+    - title: Retrieval 10 · Deep Retrieval
+      post: 2024-02-05-recommender-system-02
+      anchor: beyond-two-tower-models
+      takeaway: Deep Retrieval represents items as paths in a learned hierarchy and predicts likely paths for a user.
+    - title: Retrieval 11 · Additional retrieval channels
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_11-diverse-recall-strategies"
+      takeaway: Location, author relationships, and content features can surface candidates that interaction-based recall may miss.
+    - title: Retrieval 12 · Exposure filtering
+      post: 2024-02-05-recommender-system-02
+      anchor: "-02_retrieval_12-bloom-filters-for-efficient-recall"
+      takeaway: A Bloom filter compactly tracks seen items, with a small false-positive risk that may remove a candidate the user has never seen.
+    - title: Ranking 1 · Multi-objective ranking
+      post: 2024-02-10-recommender-system-03
+      anchor: "-03_rank_01-ranking-models"
+      takeaway: A ranker can predict separate actions such as clicks and likes from item, user, and request context.
+    - title: Ranking 2 · Multi-gate mixture of experts
+      post: 2024-02-10-recommender-system-03
+      anchor: "-03_rank_02-multi-gate-mixture-of-experts-mmoe-for-ranking"
+      takeaway: Each prediction task learns a gate over shared experts, so tasks can share useful features in different proportions.
+    - title: Ranking 4 · Video playtime
+      post: 2024-02-10-recommender-system-03
+      anchor: "-03_rank_04-modeling-video-playtime-and-completion"
+      takeaway: Playtime and completion give a video ranker information about engagement after the initial click.
+    - title: Ranking 5 · Recommendation features and serving
+      post: 2024-02-10-recommender-system-03
+      anchor: "-03_rank_05-data-serving-architecture"
+      takeaway: The ranking service must assemble features from the candidate and feature-store paths in time to score a live request.
+    - title: Ranking 6 · Three-tower coarse ranking
+      post: 2024-02-10-recommender-system-03
+      anchor: "️-03_rank_06-coarse-ranking-vs-fine-ranking"
+      takeaway: Coarse ranking handles a larger candidate set under a tighter time budget, leaving more expensive scoring to the fine ranker.
+    - title: Feature interactions 1 · Factorized machines
+      post: 2024-02-10-recommender-system-03
+      anchor: "-04_cross_01-factorized-machines-fm-for-feature-interaction"
+      takeaway: Factorizing pairwise interaction weights allows a model to learn useful crosses even when specific feature pairs rarely occur together.
+    - title: Feature interactions 2 · Deep & Cross networks
+      post: 2024-02-10-recommender-system-03
+      anchor: "-04_cross_02-deep--cross-networks-dcn-for-feature-interaction"
+      takeaway: Cross layers learn explicit interactions between features without materializing every possible cross.
+    - title: Feature interactions 3 · LHUC
+      post: 2024-02-10-recommender-system-03
+      anchor: "-04_cross_03-lhuc-for-feature-adaptation-in-speech-recognition"
+      takeaway: Elementwise scaling adapts hidden activations to context, illustrated in the note through speaker adaptation.
+    - title: Behavior sequences 2 · Deep Interest Network
+      post: 2024-02-10-recommender-system-03
+      anchor: "-05_lastn_02-deep-interest-network-din-for-user-history-modeling"
+      takeaway: DIN pools a user’s past interactions with attention weights that depend on the candidate being ranked.
+    - title: Behavior sequences 3 · Search-based Interest Model
+      post: 2024-02-10-recommender-system-03
+      anchor: "-05_lastn_03-sim-modeling-longer-sequences--time-information"
+      takeaway: Filtering a long behavior history to relevant events and retaining timing helps the model account for older and more recent interests.
+    - title: Diversity 1 · Measuring diversity
+      post: 2024-02-10-recommender-system-03
+      anchor: "-measuring-item-similarity"
+      takeaway: Similarity between content embeddings gives a way to detect near-duplicates that may have different item IDs.
+    - title: Diversity 2 · Maximal marginal relevance
+      post: 2024-02-10-recommender-system-03
+      anchor: "-maximal-marginal-relevance-mmr-algorithm"
+      takeaway: Score each next choice using both relevance and redundancy with items already selected.
+    - title: Diversity 3 · Rules and sliding windows
+      post: 2024-02-10-recommender-system-03
+      anchor: "️-combining-mmr-with-sliding-windows-and-rule-constraints"
+      takeaway: A sliding window limits comparisons to recent selections, and rules can set explicit bounds on repetition.
+    - title: Diversity 4 · The geometry of DPPs
+      post: 2024-02-10-recommender-system-03
+      anchor: "-mathematical-foundations-of-determinantal-point-process-dpp"
+      takeaway: Similar item vectors span a small volume, which gives determinants a way to quantify redundancy across a set.
+    - title: Diversity 5 · DPP reranking
+      post: 2024-02-10-recommender-system-03
+      anchor: "-applying-determinantal-point-process-dpp-in-recommendation-systems"
+      takeaway: Greedy selection can approximate a diverse, high-quality slate without scoring all item subsets.
+    - title: Cold start 1 · Evaluation metrics
+      post: 2024-02-10-recommender-system-03
+      anchor: "-evaluating-item-cold-start-strategies"
+      takeaway: Evaluate exposure from the creator’s, viewer’s, and catalog’s perspectives to see where a cold-start policy helps.
+    - title: Cold start 6 · Experiment design
+      post: 2024-02-10-recommender-system-03
+      anchor: "-experiment-design-for-cold-start"
+      takeaway: User-side and creator-side experiments answer different questions about engagement and whether new content receives exposure.
+    - title: Improving metrics 1 · Choosing where to intervene
+      post: 2024-02-10-recommender-system-03
+      anchor: "-multiple-strategies-for-metric-improvement"
+      takeaway: Model changes, slate diversity, and personalization for different user groups are distinct ways to move a product metric.
+    - title: Improving metrics 2 · Retrieval
+      post: 2024-02-05-recommender-system-02
+      anchor: beyond-two-tower-models
+      takeaway: Complement the main two-tower index with retrieval channels that cover distinct interests and sources of candidate items.
+    - title: Improving metrics 3 · Ranking and online learning
+      post: 2024-02-10-recommender-system-03
+      anchor: "-improving-user-behavior-sequence-modeling-and-online-learning"
+      takeaway: Incremental updates can follow new behavior sooner, while regular full updates rebuild on a broader window of data.
+    - title: Improving metrics 4 · Diversity across stages
+      post: 2024-02-10-recommender-system-03
+      anchor: "-diversity-in-ranking-and-recall"
+      takeaway: Vary the candidate pool upstream as well as the order of the final slate so the reranker has meaningful choices.
+    - title: Improving metrics 5 · Special user groups
+      post: 2024-02-10-recommender-system-03
+      anchor: "-leveraging-special-content-pools-for-specific-user-groups"
+      takeaway: Tailored candidate pools can give new or inactive users a better starting point when behavioral history is sparse.
+    - title: Improving metrics 6 · Follow, share, and comment
+      post: 2024-02-10-recommender-system-03
+      anchor: "-leveraging-follow-share-and-comment-interactions-for-engagement"
+      takeaway: Follows reveal durable interests, while shares and comments provide engagement signals beyond clicks.
