@@ -3,4 +3,18 @@ layout: default
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+<script>
+  // Opt in to About-page motion before first paint. Without JS, or with
+  // reduced motion, every element stays visible and static.
+  (function (d, w) {
+    if (!w.matchMedia || !('IntersectionObserver' in w)) return;
+    if (!w.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    d.documentElement.classList.add('about-motion');
+    // Fail open: if about.js never runs, reveal everything.
+    w.setTimeout(function () {
+      if (!w.__aboutMotionReady) d.documentElement.classList.remove('about-motion');
+    }, 2500);
+  })(document, window);
+</script>
 {{ content }}
+<script src="{{ '/assets/js/about.js' | relative_url }}" defer></script>

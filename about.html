@@ -2,35 +2,92 @@
 layout: about
 title: About Me
 lang: en
-description: "Leon Liu builds machine learning systems from problem formulation to production. Read about his LLM serving prototype, agent experiments, and published course notes."
+author: YuanPang
+description: "YuanPang builds machine learning systems from problem formulation to production. Read deep dives on LLM serving engines, training and reinforcement learning, agent harnesses, and published course notes."
 ---
+
+{%- assign lecture_total = 0 -%}
+{%- for course in site.data.about_courses -%}
+  {%- assign lecture_total = lecture_total | plus: course.lectures.size -%}
+{%- endfor -%}
+{%- assign nanovllm_parts = site.posts | where_exp: "p", "p.path contains '-nanovllm-'" -%}
+{%- assign minisglang_parts = site.posts | where_exp: "p", "p.path contains '-minisglang-'" -%}
+{%- assign harness_parts = site.posts | where_exp: "p", "p.path contains '-harness-engineering-'" -%}
 
 <div class="about-page">
   <section class="about-hero" aria-labelledby="about-name">
-    <div class="about-intro">
-      <p class="about-field">Machine learning &amp; AI systems</p>
-      <h1 id="about-name">Hi, I’m Leon Liu.</h1>
-      <p class="about-lead">I build ML systems from the first objective to the live request.</p>
-      <p>I’ve spent over a decade in NLP, machine learning, and AI systems, building and scaling enterprise ML from problem formulation and data pipelines through training, evaluation, deployment, and monitoring. My work spans production MLOps and infrastructure for training and serving LLMs and multimodal models.</p>
-      <p>I built <a href="{% post_url 2026-09-23-jev-decision-models %}#8-juan-implementing-both-mini-sglang-and-nano-vllm">Juan, a candidate-token scoring prototype for two inference engines</a>. In my spare time, I’ve been building a <a href="{% post_url 2026-11-13-chess-ai-understanding %}#trying-to-build-my-own-grandmaster-coach">chess coach that uses engine analysis and checks move legality</a>.</p>
+    <div class="about-term">
+      <div class="about-term-bar" aria-hidden="true">
+        <span class="about-term-dots"><i></i><i></i><i></i></span>
+        <span class="about-term-title">~/yuanpang — zsh</span>
+      </div>
+      <div class="about-term-body">
+        <p class="about-cmd" aria-hidden="true"><span class="about-prompt">$</span> <span class="about-type">whoami</span></p>
+        <div class="about-out" data-step="1">
+          <p class="about-field">Machine learning &amp; AI systems</p>
+          <h1 id="about-name">Hi, I’m <span class="about-handle">YuanPang</span>.</h1>
+          <p class="about-lead">I build ML systems from the first objective to the live request.</p>
+        </div>
+        <p class="about-cmd" aria-hidden="true" data-step="2"><span class="about-prompt">$</span> <span class="about-type">cat README.md</span></p>
+        <div class="about-out" data-step="3">
+          <p>I’ve spent over a decade in NLP, machine learning, and AI systems, building and scaling enterprise ML from problem formulation and data pipelines through training, evaluation, deployment, and monitoring. My work spans production MLOps and infrastructure for training and serving LLMs and multimodal models.</p>
+          <p class="about-connect">
+            <a class="about-contact" href="https://github.com/gozhiyuan">github.com/gozhiyuan <span aria-hidden="true">↗</span></a>
+            <a class="about-contact about-contact-ghost" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+          </p>
+        </div>
+        <p class="about-cmd about-cmd-idle" aria-hidden="true" data-step="4"><span class="about-prompt">$</span> <span class="about-cursor"></span></p>
+      </div>
     </div>
-    <div class="about-connect">
-      <a class="about-contact" href="https://github.com/gozhiyuan">Find me on GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-    <img class="about-portrait" src="{{ '/assets/images/banners/yuanpang-about.jpg' | relative_url }}" alt="Leon Liu" width="600" height="800">
+    <figure class="about-portrait">
+      <img src="{{ '/assets/images/banners/yuanpang-about.jpg' | relative_url }}" alt="YuanPang smiling on a beach while holding a small spotted pig" width="600" height="800">
+    </figure>
   </section>
 
+  <ul class="about-stats" aria-label="Published on this blog">
+    <li data-reveal><span class="about-stat-num" data-count="{{ site.posts.size }}">{{ site.posts.size }}</span> <span class="about-stat-label">posts published</span></li>
+    <li data-reveal><span class="about-stat-num" data-count="{{ lecture_total }}">{{ lecture_total }}</span> <span class="about-stat-label">lecture notes</span></li>
+    <li data-reveal><span class="about-stat-num" data-count="{{ site.data.about_courses.size }}">{{ site.data.about_courses.size }}</span> <span class="about-stat-label">course offerings</span></li>
+  </ul>
+
   <nav class="about-jump" aria-label="On this page">
-    <a href="#writing">Selected writing</a>
-    <a href="#course-notes">Course notes</a>
-    <a href="#beyond-work">Beyond work</a>
+    <a href="#series"><span aria-hidden="true">./</span>series</a>
+    <a href="#writing"><span aria-hidden="true">./</span>writing</a>
+    <a href="#course-notes"><span aria-hidden="true">./</span>course-notes</a>
+    <a href="#beyond-work"><span aria-hidden="true">./</span>beyond-work</a>
   </nav>
 
+  <section id="series" class="about-section" aria-labelledby="about-series-title">
+    <h2 id="about-series-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Deep-dive series</h2>
+    <p class="about-section-intro" data-reveal>Multi-part walkthroughs where I read the source of real systems and follow concrete requests through them.</p>
+    <div class="about-series-grid">
+      <a class="about-card about-series-card" href="{% post_url 2026-09-06-nanovllm-01 %}" data-reveal>
+        <span class="about-card-path" aria-hidden="true">inference/nano-vllm</span>
+        <span class="about-card-title">nano-vLLM, read step by step</span>
+        <span class="about-card-text">The scheduler, KV-cache blocks, the Qwen3 forward pass, and tensor parallelism in a small offline engine.</span>
+        <span class="about-card-meta">{{ nanovllm_parts.size }} parts <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="about-card about-series-card" href="{% post_url 2026-09-12-minisglang-01 %}" data-reveal>
+        <span class="about-card-path" aria-hidden="true">inference/mini-sglang</span>
+        <span class="about-card-title">Mini-SGLang, one request’s journey</span>
+        <span class="about-card-text">From an HTTP request through scheduling, cache management, attention, and CUDA graph replay.</span>
+        <span class="about-card-meta">{{ minisglang_parts.size }} parts <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="about-card about-series-card" href="{% post_url 2026-05-23-harness-engineering-01 %}" data-reveal>
+        <span class="about-card-path" aria-hidden="true">agents/harness-engineering</span>
+        <span class="about-card-title">Agent harness engineering</span>
+        <span class="about-card-text">Sandboxes, agent lifecycles, multi-agent orchestration, memory, and feedback for long-running agents.</span>
+        <span class="about-card-meta">{{ harness_parts.size }} parts <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
   <section id="writing" class="about-section" aria-labelledby="about-writing-title">
-    <h2 id="about-writing-title">Selected writing</h2>
-    <p class="about-section-intro">I read the source, work through the math, and trace what systems do on concrete examples. I’ve also written about <a href="{% post_url 2024-05-01-nlp-evaluation %}">choosing evaluation metrics for NLP tasks</a>.</p>
+    <h2 id="about-writing-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Selected writing</h2>
+    <p class="about-section-intro" data-reveal>I read the source, work through the math, and trace what systems do on concrete examples. I’ve also written about <a href="{% post_url 2024-05-01-nlp-evaluation %}">choosing evaluation metrics for NLP tasks</a>.</p>
     <div class="about-writing-grid">
-      <article id="inference">
+      <article id="inference" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">01 · serving</p>
         <h3>Inside an inference engine</h3>
         <p>I traced how two small serving engines schedule requests, manage cache memory, and distribute inference across GPUs.</p>
         <ul>
@@ -38,7 +95,8 @@ description: "Leon Liu builds machine learning systems from problem formulation 
           <li><a href="{% post_url 2026-11-01-minisglang-04 %}">Mini-SGLang’s attention, KV cache, and CUDA graphs</a></li>
         </ul>
       </article>
-      <article id="reinforcement-learning">
+      <article id="reinforcement-learning" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">02 · training</p>
         <h3>Training and reinforcement learning</h3>
         <p>My study notes cover LLM training, from partitioning work across accelerators to coordinating rollouts, rewards, and policy updates in reinforcement learning systems.</p>
         <ul>
@@ -47,7 +105,8 @@ description: "Leon Liu builds machine learning systems from problem formulation 
           <li><a href="{% post_url 2025-10-20-stanford-llm-17 %}">A worked example of the GRPO training loop</a></li>
         </ul>
       </article>
-      <article id="agents">
+      <article id="agents" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">03 · agents</p>
         <h3>Agent development and coordination</h3>
         <p>I write about the software around model calls, including tool interfaces, persistent state, and how multi-agent systems hand off work and verify results.</p>
         <ul>
@@ -55,7 +114,8 @@ description: "Leon Liu builds machine learning systems from problem formulation 
           <li><a href="{% post_url 2026-07-01-harness-engineering-05 %}">How long-running agent systems use memory and feedback</a></li>
         </ul>
       </article>
-      <article>
+      <article class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">04 · multimodal</p>
         <h3>Multimodal models and world models</h3>
         <p>I study how systems connect language to perception and action. I’m especially interested in voice and video interfaces, and in world models that predict what might happen after an action.</p>
         <ul>
@@ -64,19 +124,19 @@ description: "Leon Liu builds machine learning systems from problem formulation 
         </ul>
       </article>
     </div>
-    <p class="about-exploration"><strong>What I’m exploring now.</strong> Recursive self-improvement (RSI) asks whether AI systems can help produce more capable successors that can improve the next generation in turn. I’m interested in how independent evaluations could show that each cycle produces a real improvement.</p>
+    <p class="about-exploration" data-reveal><strong><span aria-hidden="true">// </span>What I’m exploring now.</strong> Recursive self-improvement (RSI) asks whether AI systems can help produce more capable successors that can improve the next generation in turn. I’m interested in how independent evaluations could show that each cycle produces a real improvement.</p>
   </section>
 
   <section id="course-notes" class="about-section" aria-labelledby="about-courses-title">
-    <h2 id="about-courses-title">Course notes</h2>
-    <p class="about-section-intro">I use these courses to work through ideas from first principles. Expand a course for takeaways and links to my published notes.</p>
+    <h2 id="about-courses-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Course notes</h2>
+    <p class="about-section-intro" data-reveal>I use these courses to work through ideas from first principles. Expand a course for takeaways and links to my published notes.</p>
     <div class="about-courses">
       {% for course in site.data.about_courses %}
-      <details id="{{ course.id | escape }}">
+      <details id="{{ course.id | escape }}" data-reveal>
         <summary>
+          <span class="about-disclosure" aria-hidden="true"></span>
           <span class="about-course-name">{{ course.title | escape }}</span>
           <span class="about-course-count">{{ course.lectures.size }} {% if course.lectures.size == 1 %}lecture{% else %}lectures{% endif %}</span>
-          <span class="about-disclosure" aria-hidden="true"></span>
         </summary>
         <div class="about-course-body">
           <p>{{ course.synthesis | escape }}</p>
@@ -102,7 +162,7 @@ description: "Leon Liu builds machine learning systems from problem formulation 
   </section>
 
   <section id="beyond-work" class="about-section" aria-labelledby="about-personal-title">
-    <h2 id="about-personal-title">Beyond work</h2>
-    <p>I also go by Zhiyuan or Yuanpang. Outside AI, I enjoy sports, music, photography, and travel. The photos on this blog come from my <a href="https://unsplash.com/@yuanpangwa">Unsplash</a> and <a href="https://www.pexels.com/@yuanpang-wa-406313444/">Pexels</a> pages.</p>
+    <h2 id="about-personal-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Beyond work</h2>
+    <p data-reveal>Outside AI, I enjoy sports, music, photography, and travel. The photos on this blog come from my <a href="https://unsplash.com/@yuanpangwa">Unsplash</a> and <a href="https://www.pexels.com/@yuanpang-wa-406313444/">Pexels</a> pages.</p>
   </section>
 </div>
