@@ -1,5 +1,5 @@
 .click-to-top {
-  transition: 0.3s;
+  transition: opacity 0.3s, transform 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9,9 +9,14 @@
   border-radius: 32px;
   right: 60px;
   bottom: 48px;
+  appearance: none;
+  border: 0;
+  padding: 0;
   background: white;
+  color: inherit;
   cursor: pointer;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(10px);
   box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
   font-size: 24px;
@@ -36,7 +41,19 @@
 
 .click-to-top.show {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+}
+
+.click-to-top:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-to-top {
+    transition: none;
+  }
 }
 
 html[data-theme="dark"] {
