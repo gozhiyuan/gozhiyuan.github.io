@@ -1,8 +1,8 @@
-# Pango Blog
+# Leon Pango’s Blog
 
-Learning notes and essays by Pango on building machine learning systems end
-to end: model architecture and training, kernels, serving, agents, and robotics
-and world models.
+Learning notes and essays by Leon Pango on building machine learning systems
+end to end: model architecture and training, kernels, serving, agents, and
+robotics and world models.
 
 - Site: <https://gozhiyuan.github.io/>
 - About, with the skills map, series, and course notes: <https://gozhiyuan.github.io/about.html>
