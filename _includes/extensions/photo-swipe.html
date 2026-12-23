@@ -17,6 +17,8 @@
 <script>
   function initPhotoSwipe() {
     var mainEl = document.querySelector("section.main");
+    // Pages without a post body (home, About, archives) have no gallery.
+    if (!mainEl || !document.querySelector(".pswp")) return;
 
     var imgEls = mainEl.querySelectorAll("img:not(.emoji)");
     imgEls.forEach((imgEl) => {

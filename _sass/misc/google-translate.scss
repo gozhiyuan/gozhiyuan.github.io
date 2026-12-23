@@ -112,6 +112,13 @@ body {
 
 // Main look
 
+@mixin ct-language-dropdown-open {
+  margin-top: 8px;
+  max-height: 10000px;
+  visibility: visible;
+  box-shadow: 0 0 9px 3px rgba(0, 0, 0, .06);
+}
+
 .ct-language-selected {
   background-color: darken($theme-color, 5%) !important;
 }
@@ -125,7 +132,8 @@ body {
   background-color: lighten($theme-color, 5%);
   -webkit-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
-  width: 100px;
+  min-width: 100px;
+  white-space: nowrap;
   text-align: center;
   margin-top: 0;
   z-index: 200;
@@ -177,14 +185,20 @@ body {
   padding: 3px 10px;
   border-radius: 3px;
 
-  &:hover {
-    cursor: pointer;
+  cursor: pointer;
 
+  // Open on tap/click (.ct-language-open), keyboard focus, or hover where
+  // the device can hover (touch screens would otherwise stick open).
+  &.ct-language-open,
+  &:focus-within {
     .ct-language-dropdown {
-      margin-top: 8px;
-      max-height: 10000px;
-      visibility: visible;
-      box-shadow: 0 0 9px 3px rgba(0, 0, 0, .06);
+      @include ct-language-dropdown-open;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover .ct-language-dropdown {
+      @include ct-language-dropdown-open;
     }
   }
 
