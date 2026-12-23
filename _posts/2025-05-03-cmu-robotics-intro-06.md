@@ -4,7 +4,7 @@ title: Imitation Learning via Privileged Teachers and Generative Models like Dif
 subtitle: Robot Learning Lecture 6
 categories: Robotics
 tags: [CMU-Robot-Learning-2024]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🧠 Imitation Learning via Privileged Teachers and Generative Models like Diffusions

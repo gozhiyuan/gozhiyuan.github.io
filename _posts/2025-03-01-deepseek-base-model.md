@@ -4,7 +4,7 @@ title: DeepSeek Base Models Series
 subtitle: Base Models
 categories: Large-Language-Model
 tags: [Blog]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🧠 DeepSeek Base Models Series

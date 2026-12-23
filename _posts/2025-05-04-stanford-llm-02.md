@@ -4,7 +4,7 @@ title: Language Modeling Resource Accounting
 subtitle: Language Modeling from Scratch Lecture 2
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Language Model Training - PyTorch Primitives & Resource Accounting

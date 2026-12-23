@@ -4,7 +4,7 @@ title: How to evaluate NLP tasks
 subtitle:
 categories: NLP
 tags: [Blog]
-banner: "/assets/images/banners/yuanpang-wa-lake.jpg"
+banner: "/assets/images/banners/pango-wa-lake.jpg"
 ---
 
 ## Traditional NLP Metrics

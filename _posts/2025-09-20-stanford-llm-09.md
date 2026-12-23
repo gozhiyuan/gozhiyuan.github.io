@@ -4,7 +4,7 @@ title: Scaling laws 💻
 subtitle: Language Modeling from Scratch Lecture 9
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # ⚙️ The Predictable World of Scaling Laws in Language Models

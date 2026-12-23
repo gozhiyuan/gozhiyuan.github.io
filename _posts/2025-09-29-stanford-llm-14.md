@@ -4,7 +4,7 @@ title: Filtering and Deduplication Algorithms for LLM Data Processing
 subtitle: Language Modeling from Scratch Lecture 6
 categories: Large-Language-Model Reinforcement-Learning
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Filtering and Deduplication Algorithms for LLM Data Processing

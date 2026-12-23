@@ -4,7 +4,7 @@ title: Language Modeling from Scratch Overview and Tokenization
 subtitle: Language Modeling from Scratch Lecture 1
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Language Modeling from Scratch Overview and Tokenization

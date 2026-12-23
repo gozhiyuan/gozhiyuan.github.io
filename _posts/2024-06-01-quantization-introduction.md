@@ -4,7 +4,7 @@ title: Introduction of Quantization
 subtitle:
 categories: Model-Quantization Large-Language-Model
 tags: [Blog]
-banner: "/assets/images/banners/yuanpang-wa-lake.jpg"
+banner: "/assets/images/banners/pango-wa-lake.jpg"
 ---
 
 # Overview of Quantization

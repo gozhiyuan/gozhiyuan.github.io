@@ -4,7 +4,7 @@ title: Robot Learning Overview
 subtitle: Robot Learning Lecture 2
 categories: Robotics
 tags: [CMU-Robot-Learning-2024]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🧠 Robot Learning Overview

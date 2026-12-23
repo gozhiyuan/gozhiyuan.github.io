@@ -4,7 +4,7 @@ title: Recommender System 1 -- Introduction
 subtitle:
 categories: Recommender-System
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # Recommendation System Overview

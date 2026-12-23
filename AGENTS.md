@@ -1,6 +1,6 @@
-# YuanPang Blog
+# Pango Blog
 
-This repository is the source for YuanPang Blog, a static site on GitHub Pages
+This repository is the source for Pango Blog, a static site on GitHub Pages
 for learning notes and essays on AI, software, and related topics. It uses
 Jekyll with the YAT theme files in this repository. Base changes and pull
 requests on `main`.
@@ -67,8 +67,11 @@ change done or open a pull request, and say in the pull request that you did.
   a target (no `href=""`). If the post belongs to a course, add its lecture to
   `_data/about_courses.yml` (title, post filename without `.md`, takeaway).
 - [ ] **Names and scope.** In the post, About page, README, and other public
-  text, refer to the author only as YuanPang (the `gozhiyuan` handle inside
-  URLs is fine), and mention only work that is published on the site.
+  text, refer to the author only as Pango (the `gozhiyuan` handle inside
+  URLs is fine), and mention only work that is published on the site. The
+  former name YuanPang stays only where it is deliberate: the
+  `author_alternate_names` structured data, the one "former name" line on the
+  About page, and the existing Unsplash and Pexels profile links.
 
 These update themselves when the site builds and need no edit: the post,
 lecture-note, and course-offering counters, and each series card's part count

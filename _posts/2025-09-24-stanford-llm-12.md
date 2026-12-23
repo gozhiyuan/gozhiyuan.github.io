@@ -4,7 +4,7 @@ title: Evaluating Language Models — Beyond the Numbers 💻
 subtitle: Language Modeling from Scratch Lecture 12
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Evaluating Language Models — Beyond the Numbers 💻

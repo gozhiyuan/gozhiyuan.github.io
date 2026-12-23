@@ -4,7 +4,7 @@ title: Triton Introduction 💻
 subtitle: 
 categories: Large-Language-Model GPU-Acceleration
 tags: [Blog]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 

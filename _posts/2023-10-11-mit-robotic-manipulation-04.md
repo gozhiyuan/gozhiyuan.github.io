@@ -4,7 +4,7 @@ title: Robot Basic Pick and Place II - Differential kinematics
 subtitle: Lecture 3 Basic Pick and Place (Pt. 1)
 categories: Robotics
 tags: [MIT-Robotic-Manipulation-2023]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # 🤖 Basic Pick and Place - Differential kinematics

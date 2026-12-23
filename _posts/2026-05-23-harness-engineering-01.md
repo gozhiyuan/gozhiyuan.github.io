@@ -4,7 +4,7 @@ title: "Agent Harness Engineering Part 1: Execution Layer and Sandboxes"
 subtitle: Docker, gVisor, Firecracker, managed sandboxes, and coding-agent runtimes
 categories: Large-Language-Model Agents Harness-Engineering
 tags: [Blogs]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Agent Harness Engineering Part 1: Execution Layer and Sandboxes

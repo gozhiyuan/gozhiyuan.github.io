@@ -4,7 +4,7 @@ title: "Agent Harness Engineering Part 3: Lifecycle and Orchestration"
 subtitle: Agent loops, subagents, state, and issue-to-pull-request workflows
 categories: Large-Language-Model Agents Harness-Engineering
 tags: [Blogs]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Agent Harness Engineering Part 3: Lifecycle and Orchestration
