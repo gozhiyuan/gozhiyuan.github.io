@@ -1,12 +1,13 @@
-# Leon Pango’s Blog
+# Pango’s Blog
 
-Learning notes and essays by Leon Pango on building machine learning systems
+Learning notes and essays by Pango on building machine learning systems
 end to end: model architecture and training, kernels, serving, agents, and
 robotics and world models.
 
 - Site: <https://gozhiyuan.github.io/>
 - About, with the skills map, series, and course notes: <https://gozhiyuan.github.io/about.html>
 - RSS feed: <https://gozhiyuan.github.io/feed.xml>
+- LinkedIn: <https://www.linkedin.com/in/zhiyuan-leon-liu-120262116>
 
 The [About page](https://gozhiyuan.github.io/about.html) is the current index.
 It counts posts and series parts when the site is built, so check there for
