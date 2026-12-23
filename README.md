@@ -88,8 +88,8 @@ Where things live:
 - `about.html`: the About page. Its course notes come from
   `_data/about_courses.yml` and its series cards from `_data/about_series.yml`.
 
-See [AGENTS.md](AGENTS.md) for writing conventions and what to update when you
-add a post.
+See [AGENTS.md](AGENTS.md) for writing conventions and the checklist required
+for every post change.
 
 ## Credits and license
 

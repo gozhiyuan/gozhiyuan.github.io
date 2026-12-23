@@ -38,47 +38,50 @@ after changing `_config.yml`. See the [README development section](README.md#dev
   `![Description of the figure]({{ '/assets/images/complexity/p-np.svg' | relative_url }})`.
   Use a site-root path such as `/assets/images/banners/home.jpeg` in `banner`
   front matter.
+- Before a post change is done, complete the
+  [post change checklist](#post-change-checklist).
 
-## When you add a post
+## Post change checklist
 
-Most of the About page updates itself when the site builds:
+**Required for every post change**: a new post, a new part of a series, or a
+substantial revision of a post. Complete every item before you consider the
+change done or open a pull request, and say in the pull request that you did.
 
-- The post, lecture-note, and course-offering counters.
-- Series part counts and part-1 links. A post joins a series when its filename
-  contains the series' `match` text in `_data/about_series.yml`, for example
-  `_posts/2026-12-01-nanovllm-05.md` for nano-vLLM. Name new parts that way.
-- Course lecture lists, once the lecture is added to `_data/about_courses.yml`
-  (title, post filename without `.md`, takeaway).
-
-Update the About page by hand only for editorial changes:
-
-- **New series**: add an entry to `_data/about_series.yml` (`match`, `path`,
-  `title`, `text`), and revise the series intro in `about.html` if it no longer
+- [ ] **Series filename.** A post in a series has a filename containing that
+  series' `match` text from `_data/about_series.yml`, for example
+  `_posts/2026-12-01-nanovllm-05.md` for nano-vLLM. That is how the About page
+  counts its parts. For a new series, add an entry there (`match`, `path`,
+  `title`, `text`) and revise the series intro in `about.html` if it no longer
   describes the set.
-- **Stronger evidence for a skill area**: swap a link in that area's card in the
-  skills map in `about.html`. Keep two or three links per card and link with
-  `{% post_url ... %}`, so a mistyped filename fails the build.
-- **New skill area**: add a card with its own `id` to the skills map in
-  `about.html`, and update the "Six areas" intro.
+- [ ] **Skills map.** Decide whether the post is stronger evidence for a skill
+  area than a link in that area's card, or opens a new area. If so, update the
+  skills map in `about.html`: keep two or three links per card, link with
+  `{% post_url ... %}` so a mistyped filename fails the build, and give a new
+  area's card its own `id` and update the "Six areas" intro.
+- [ ] **README.** Update `README.md` for a new series or a new skill area, and
+  only then. It cannot run Liquid on GitHub, so it links to the About page and
+  part 1 of each series rather than listing posts. Its links must be live URLs
+  on `https://gozhiyuan.github.io`: check each one against the built `_site/`.
+- [ ] **Rebuild and check About.** Build the site and open `_site/about.html`:
+  confirm the headings, cards, post and series counts, and that every link has
+  a target (no `href=""`). If the post belongs to a course, add its lecture to
+  `_data/about_courses.yml` (title, post filename without `.md`, takeaway).
+- [ ] **Names and scope.** In the post, About page, README, and other public
+  text, refer to the author only as YuanPang (the `gozhiyuan` handle inside
+  URLs is fine), and mention only work that is published on the site.
 
-Touch `README.md` only for a new series or a new skill area. It cannot run
-Liquid on GitHub, so it links to the About page and part 1 of each series
-rather than listing posts. Its links must be live URLs on
-`https://gozhiyuan.github.io`: check each one against the built `_site/`.
-
-In the About page, README, and other public text, refer to the author only as
-YuanPang (the `gozhiyuan` handle inside URLs is fine), and mention only work
-that is published on the site.
-
-After any of these edits, build the site and check the About page headings,
-cards, and counts.
+These update themselves when the site builds and need no edit: the post,
+lecture-note, and course-offering counters, and each series card's part count
+and part-1 link.
 
 ## Publication
 
-GitHub Pages publishes from the root of `main`. Get the repository owner's
-explicit approval before merging to `main`, deploying, or publishing posts,
-drafts, figures, or other site changes. This repository is public, and pushed
-branches and pull requests expose their source files. Get the owner's explicit
-approval before sharing unpublished material there. Keep secrets and private
-material out of the repository. Leave generated output and local dependencies
-out of commits.
+GitHub Pages publishes from the root of `main`. A pull request that adds or
+substantially revises a post must have the
+[post change checklist](#post-change-checklist) completed first. Get the
+repository owner's explicit approval before merging to `main`, deploying, or
+publishing posts, drafts, figures, or other site changes. This repository is
+public, and pushed branches and pull requests expose their source files. Get
+the owner's explicit approval before sharing unpublished material there. Keep
+secrets and private material out of the repository. Leave generated output and
+local dependencies out of commits.
