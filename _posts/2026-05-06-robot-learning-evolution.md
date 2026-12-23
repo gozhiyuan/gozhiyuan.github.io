@@ -4,7 +4,7 @@ title: The Three Eras of Robot Learning
 subtitle: A decade of progress in models, data, and world models
 categories: Robotics VLA World-Models
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # The Three Eras of Robot Learning

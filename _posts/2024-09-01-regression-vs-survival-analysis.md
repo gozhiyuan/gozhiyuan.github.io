@@ -4,7 +4,7 @@ title: Regression vs. Survival Analysis 🚀
 subtitle:
 categories: Regression Survival-Analysis
 tags: [Blog]
-banner: "/assets/images/banners/yuanpang-wa-sky.jpg"
+banner: "/assets/images/banners/pango-wa-sky.jpg"
 ---
 
 

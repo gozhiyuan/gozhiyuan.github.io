@@ -4,7 +4,7 @@ title: Recommender System 2 -- Retrieval
 subtitle:
 categories: Recommender-System
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 This guide dives into the essentials of recommendation systems, with a focus on key metrics, experimentation methods, and the underlying architecture. Whether you're a beginner or looking to deepen your understanding of recommendation strategies, this will give you a structured breakdown of critical components.

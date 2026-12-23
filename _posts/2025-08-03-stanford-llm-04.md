@@ -4,7 +4,7 @@ title: Mixture of Experts 🤖
 subtitle: Language Modeling from Scratch Lecture 4
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Mixture of Experts 🤖

@@ -4,7 +4,7 @@ title: LLM Alignment - SFT/RLHF
 subtitle: Language Modeling from Scratch Lecture 15
 categories: Large-Language-Model Reinforcement-Learning
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🎓 RLHF & Alignment: Making LLMs Useful and Safe

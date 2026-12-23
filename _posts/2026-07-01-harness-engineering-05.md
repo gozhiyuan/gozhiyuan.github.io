@@ -4,7 +4,7 @@ title: "Agent Harness Engineering Part 5: Real Agent Systems"
 subtitle: OpenClaw, Hermes, Claude Code, LangGraph, Deep Agents, CrewAI, and long-running writing agents
 categories: Large-Language-Model Agents Harness-Engineering
 tags: [Blogs]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Agent Harness Engineering Part 5: Real Agent Systems

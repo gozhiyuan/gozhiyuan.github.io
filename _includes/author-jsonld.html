@@ -1,0 +1,17 @@
+{%- comment -%}
+  Author Person for search engines. jekyll-seo-tag's author has no
+  alternateName, so former names live here in structured data only.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ '/about.html#author' | absolute_url | jsonify }},
+  "name": {{ site.author | jsonify }},
+  {%- if site.author_alternate_names %}
+  "alternateName": {{ site.author_alternate_names | jsonify }},
+  {%- endif %}
+  "url": {{ '/about.html' | absolute_url | jsonify }},
+  "sameAs": ["https://github.com/gozhiyuan"]
+}
+</script>

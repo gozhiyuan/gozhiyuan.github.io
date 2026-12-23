@@ -4,7 +4,7 @@ title: Policy-Based Reinforcement Learning
 subtitle:
 categories: Reinforcement-Learning
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # 🧭 Policy-Based Reinforcement Learning — Directly Learning to Act

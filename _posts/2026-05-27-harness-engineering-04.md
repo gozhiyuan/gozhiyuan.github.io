@@ -4,7 +4,7 @@ title: "Agent Harness Engineering Part 4: Context and Memory"
 subtitle: Context windows, compaction, session notes, persistent memory, and drift
 categories: Large-Language-Model Agents Harness-Engineering
 tags: [Blogs]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Agent Harness Engineering Part 4: Context and Memory

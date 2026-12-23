@@ -4,7 +4,7 @@ title: GPUs for Deep Learning 🚀
 subtitle: Language Modeling from Scratch Lecture 5
 categories: Large-Language-Model
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # GPUs for Deep Learning 🚀

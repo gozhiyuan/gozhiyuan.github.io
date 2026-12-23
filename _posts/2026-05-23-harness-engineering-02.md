@@ -4,7 +4,7 @@ title: "Agent Harness Engineering Part 2: Tools and Protocols"
 subtitle: MCP, A2A, tool schemas, host execution, and policy wrappers
 categories: Large-Language-Model Agents Harness-Engineering
 tags: [Blogs]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # Agent Harness Engineering Part 2: Tools and Protocols

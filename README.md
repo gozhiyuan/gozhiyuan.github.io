@@ -1,6 +1,6 @@
-# YuanPang Blog
+# Pango Blog
 
-Learning notes and essays by YuanPang on building machine learning systems end
+Learning notes and essays by Pango on building machine learning systems end
 to end: model architecture and training, kernels, serving, agents, and robotics
 and world models.
 

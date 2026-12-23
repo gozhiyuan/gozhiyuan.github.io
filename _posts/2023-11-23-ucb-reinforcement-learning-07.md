@@ -4,7 +4,7 @@ title: Value Function Methods in Reinforcement Learning
 subtitle: Reinforcement Learning Lecture 7
 categories: Reinforcement-Learning
 tags: [UCB-Deep-Reinforcement-Learning-2023]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # Value Function Methods in Reinforcement Learning

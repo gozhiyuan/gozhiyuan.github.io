@@ -4,7 +4,7 @@ title: Reinforcement Learning Introduction
 subtitle: Reinforcement Learning Lecture 1
 categories: Reinforcement-Learning
 tags: [UCB-Deep-Reinforcement-Learning-2023]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # 🤖 Deep Reinforcement Learning

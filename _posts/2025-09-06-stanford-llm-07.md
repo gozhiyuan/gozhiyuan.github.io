@@ -4,7 +4,7 @@ title: LLM Training Parallelism Basics
 subtitle: Language Modeling from Scratch Lecture 7
 categories: Large-Language-Model Distributed-Training
 tags: [Stanford-LLM-From-Scratch-2025]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # LLM Training Parallelism Basics

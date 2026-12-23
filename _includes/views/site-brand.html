@@ -1,4 +1,8 @@
 <a class="site-brand-inner" rel="author" href="{{ "/" | relative_url }}">
   <img class="site-favicon" title="{{ site.title | escape }}" src="{{ site.favicon }}" onerror="this.style.display='none'">
+  {%- if site.brand %}
+  <span class="site-wordmark">{{ site.brand | escape }}</span>
+  {%- else %}
   {{ site.title | escape }}
+  {%- endif %}
 </a>

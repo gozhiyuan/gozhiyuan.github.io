@@ -4,7 +4,7 @@ title: Distributed Systems Introduction and MapReduce
 subtitle: Distributed Systems Lecture 1
 categories: Distributed-Systems
 tags: [MIT-Distributed-Systems-2021]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 [Course Link](https://pdos.csail.mit.edu/6.824/schedule.html)

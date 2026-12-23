@@ -4,7 +4,7 @@ title: Anatomy of a Manipulation System
 subtitle: Lecture 1 Introduction
 categories: Robotics
 tags: [MIT-Robotic-Manipulation-2023]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # 1. Defining Robotic Manipulation

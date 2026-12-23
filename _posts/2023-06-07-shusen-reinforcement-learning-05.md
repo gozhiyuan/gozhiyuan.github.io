@@ -4,7 +4,7 @@ title: AlphaGo, AlphaGo Zero, and AlphaZero - Deep Reinforcement Learning Meets 
 subtitle:
 categories: Reinforcement-Learning
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # ♟️ AlphaGo, AlphaGo Zero, and AlphaZero - Deep Reinforcement Learning Meets Search

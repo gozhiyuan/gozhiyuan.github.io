@@ -4,7 +4,7 @@ title: Markov Decision Processes (MDP) Basics and Imitation Learning
 subtitle: Robot Learning Lecture 5
 categories: Robotics
 tags: [CMU-Robot-Learning-2024]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🧠 Markov Decision Processes (MDP) Basics and Imitation Learning

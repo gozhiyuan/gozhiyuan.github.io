@@ -4,7 +4,7 @@ title: The Actor–Critic Method
 subtitle:
 categories: Reinforcement-Learning
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # 🎭 The Actor–Critic Method: Bridging Policy-Based and Value-Based Reinforcement Learning

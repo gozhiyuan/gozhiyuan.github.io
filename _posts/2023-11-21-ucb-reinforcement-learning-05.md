@@ -4,7 +4,7 @@ title: Policy Gradients in Reinforcement Learning
 subtitle: Reinforcement Learning Lecture 5
 categories: Reinforcement-Learning
 tags: [UCB-Deep-Reinforcement-Learning-2023]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # Policy Gradients in Reinforcement Learning

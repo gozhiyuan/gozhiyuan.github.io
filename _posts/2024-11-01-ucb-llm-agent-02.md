@@ -4,7 +4,7 @@ title: LLM Agents Introduction
 subtitle: LLM Agents Lecture 2
 categories: LLM-Agents
 tags: [UCB-LLM-Agents-2024]
-banner: "/assets/images/banners/yuanpang-wa-sky.jpg"
+banner: "/assets/images/banners/pango-wa-sky.jpg"
 ---
 
 ## LLM agents: brief history and overview

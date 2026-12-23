@@ -4,7 +4,7 @@ title: Reinforcement Learning Basics
 subtitle:
 categories: Reinforcement-Learning
 tags: [YouTube]
-banner: "/assets/images/banners/yuanpang-wa-valley.jpg"
+banner: "/assets/images/banners/pango-wa-valley.jpg"
 ---
 
 # Reinforcement Learning Basics

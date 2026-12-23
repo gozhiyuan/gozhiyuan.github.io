@@ -4,7 +4,7 @@ title: What is Robot Learning
 subtitle: Robot Learning Lecture 1
 categories: Robotics
 tags: [CMU-Robot-Learning-2024]
-banner: "/assets/images/banners/yuanpang-wa-iceburg2.jpg"
+banner: "/assets/images/banners/pango-wa-iceburg2.jpg"
 ---
 
 # 🤖 *Introduction to Robot Learning (CMU 16-831)*
