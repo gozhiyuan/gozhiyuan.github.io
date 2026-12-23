@@ -1,0 +1,78 @@
+# Technical terms that machine translation must leave in English.
+#
+# The language switch (_includes/extensions/google-translate.html) wraps each
+# match in visible text in <span class="notranslate" translate="no"> before
+# Google Translate runs, so "LLMs" stays "LLMs" instead of becoming a garbled
+# phrase. The span has no style: the English page looks the same.
+#
+# Matching is case-sensitive and whole-word: a term is not matched inside a
+# longer word (LLM inside vLLM), and longer terms win (nano-vLLM before vLLM).
+# Code, math and elements already marked notranslate are skipped.
+#
+# terms: exact strings. patterns: JavaScript regular expressions, for
+# families such as course codes; keep them anchored to whole tokens.
+terms:
+  # Models, methods and acronyms
+  - LLM
+  - LLMs
+  - MLOps
+  - NLP
+  - ML
+  - RL
+  - RLHF
+  - GRPO
+  - DPO
+  - PPO
+  - MoE
+  - MLA
+  - VLA
+  - VLAs
+  - RSI
+  - ReAct
+  - Transformer
+  - Transformers
+  - KV cache
+  - KV-cache
+  - KV caches
+  - KV Cache
+  - KV-Cache
+  - LoRA
+  - FLOPs
+  - LSTM
+  - GAN
+  - GANs
+  - MDPs
+  - SmoothQuant
+  - AWQ
+  - TinyML
+  - MCUNet
+  - TinyEngine
+  - MapReduce
+  # Hardware
+  - GPU
+  - GPUs
+  - multi-GPU
+  - Multi-GPU
+  - CUDA
+  # Libraries, engines and models
+  - PyTorch
+  - Triton
+  - NumPy
+  - vLLM
+  - nano-vLLM
+  - SGLang
+  - Mini-SGLang
+  - DeepSeek
+  - DeepSeekMoE
+  - DeepSeekMath
+  - Qwen3
+  - AlphaGo
+  # Course codes written with letters or punctuation
+  - CS194/294-196
+  - 10-414/714
+  - 16-831
+patterns:
+  # Course codes such as CS336, CS224N, CS285
+  - "CS\\d{3}[A-Z]?"
+  # MIT course numbers such as 6.5940, 6.4210, 6.824
+  - "6\\.\\d{3,4}"
