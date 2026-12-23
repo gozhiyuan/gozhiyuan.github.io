@@ -24,12 +24,13 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Pango Blog
+title: "Leon Pango’s Blog"
 # Header wordmark (lowercase brand style); falls back to title when unset
 brand: "pango."
-author: Pango
+author: Leon Pango
 # Former names kept only in structured data so old searches still find the site
 author_alternate_names:
+  - Pango
   - YuanPang
   - yuanpangwa
 
@@ -166,8 +167,8 @@ header_pages:
 # Page default value
 defaults:
   home:
-    heading: "✏ Welcome to pango."
-    subheading: "👋 Hi, I’m Pango. This is where I share learning notes, experiences, and insights on AI and tech. Spoiler alert: I lean heavily on AI to keep things flowing smoothly! Thanks for dropping by and happy reading!"
+    heading: "✏ Welcome to Leon Pango’s blog"
+    subheading: "👋 Hi, I’m Leon Pango. This is where I share learning notes, experiences, and insights on AI and tech. Spoiler alert: I lean heavily on AI to keep things flowing smoothly! Thanks for dropping by and happy reading!"
     banner: "Your image url"
 
 # Banner default settings
