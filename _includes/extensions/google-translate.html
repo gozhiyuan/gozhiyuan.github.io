@@ -44,10 +44,77 @@
   var langSelect = document.querySelector('.ct-language');
   if (!langSelect) return;
 
-  // Keep code, math and the wordmark out of machine translation.
+  // Technical terms from _data/notranslate.yml stay in English.
+  var termData = {{ site.data.notranslate | jsonify }} || {};
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  }
+
+  // One regex for every term: whole tokens only, longest alternative first,
+  // so "nano-vLLM" wins over "vLLM" and "LLM" never matches inside "vLLM".
+  var termRegex = (function () {
+    var parts = (termData.terms || []).slice().sort(function (a, b) {
+      return b.length - a.length;
+    }).map(escapeRegExp).concat(termData.patterns || []);
+    if (!parts.length) return null;
+    return new RegExp('(^|[^A-Za-z0-9])(' + parts.join('|') + ')(?![A-Za-z0-9])', 'g');
+  })();
+
+  // Never wrap inside code, math, form fields or already protected text, nor
+  // where theme CSS styles any child span (sidebar lists, paginator, jump nav).
+  var SKIP = 'script, style, noscript, textarea, input, select, pre, code, kbd, samp, ' +
+    'svg, math, .katex, .notranslate, .skiptranslate, [translate="no"], [contenteditable], ' +
+    '.common-list, .paginator, .about-jump';
+  // Text that still holds KaTeX source is left for auto-render to parse.
+  var MATH_SOURCE = /\$|\\\(|\\\[/;
+
+  function wrapTerms(root) {
+    if (!termRegex || !root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var parent = node.parentElement;
+        if (!parent || parent.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        if (MATH_SOURCE.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        termRegex.lastIndex = 0;
+        if (!termRegex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        // In a flex or grid box a new span would become its own item and
+        // change the layout, so leave that text as it is.
+        return /flex|grid/.test(getComputedStyle(parent).display) ?
+          NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var frag = document.createDocumentFragment();
+      var last = 0;
+      var m;
+      termRegex.lastIndex = 0;
+      while ((m = termRegex.exec(text))) {
+        var start = m.index + m[1].length;
+        if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+        var span = document.createElement('span');
+        span.className = 'notranslate';
+        span.setAttribute('translate', 'no');
+        span.textContent = m[2];
+        frag.appendChild(span);
+        last = start + m[2].length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // Keep code, math, the wordmark, the About page's terminal labels and
+  // technical terms out of machine translation.
   function protectFromTranslation() {
-    var els = document.querySelectorAll('pre, code, .katex, .site-wordmark');
+    var els = document.querySelectorAll('pre, code, .katex, .site-wordmark, ' +
+      '.about-card-path, .about-cmd, .about-term-title');
     for (var i = 0; i < els.length; i++) els[i].classList.add('notranslate');
+    wrapTerms(document.body);
   }
 
   // Google stores the active translation in a cookie like "/en/zh-CN".
@@ -139,11 +206,20 @@
   });
 
   window.googleTranslateElementInit = function () {
-    protectFromTranslation();
-    new google.translate.TranslateElement({
-      pageLanguage: pageLang,
-      autoDisplay: false
-    }, 'google_translate_element');
+    // The widget re-applies a saved translation as soon as it starts, so let
+    // the whole page parse and get its terms protected first.
+    function start() {
+      protectFromTranslation();
+      new google.translate.TranslateElement({
+        pageLanguage: pageLang,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
   };
 })();
 </script>
