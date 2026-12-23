@@ -3,7 +3,7 @@ layout: about
 title: About Me
 lang: en
 author: YuanPang
-description: "YuanPang builds machine learning systems from problem formulation to production. Read deep dives on LLM serving engines, training and reinforcement learning, agent harnesses, and published course notes."
+description: "YuanPang builds machine learning systems across the stack. Read deep dives on model architectures, training LLMs from scratch, PyTorch and Triton implementations, LLM serving engines, agent harnesses, and robot learning."
 ---
 
 {%- assign lecture_total = 0 -%}
@@ -12,6 +12,7 @@ description: "YuanPang builds machine learning systems from problem formulation 
 {%- endfor -%}
 {%- assign nanovllm_parts = site.posts | where_exp: "p", "p.path contains '-nanovllm-'" -%}
 {%- assign minisglang_parts = site.posts | where_exp: "p", "p.path contains '-minisglang-'" -%}
+{%- assign deepseek_parts = site.posts | where_exp: "p", "p.path contains '-deepseek-'" -%}
 {%- assign harness_parts = site.posts | where_exp: "p", "p.path contains '-harness-engineering-'" -%}
 
 <div class="about-page">
@@ -26,11 +27,12 @@ description: "YuanPang builds machine learning systems from problem formulation 
         <div class="about-out" data-step="1">
           <p class="about-field">Machine learning &amp; AI systems</p>
           <h1 id="about-name">Hi, I’m <span class="about-handle">YuanPang</span>.</h1>
-          <p class="about-lead">I build ML systems from the first objective to the live request.</p>
+          <p class="about-lead">I build ML systems end to end: from model architecture and training, through kernels and serving, to agents.</p>
         </div>
         <p class="about-cmd" aria-hidden="true" data-step="2"><span class="about-prompt">$</span> <span class="about-type">cat README.md</span></p>
         <div class="about-out" data-step="3">
           <p>I’ve spent over a decade in NLP, machine learning, and AI systems, building and scaling enterprise ML from problem formulation and data pipelines through training, evaluation, deployment, and monitoring. My work spans production MLOps and infrastructure for training and serving LLMs and multimodal models.</p>
+          <p>Here I write across the stack: model papers, language models trained from scratch, PyTorch and Triton code, inference engines, agent harnesses, and, most recently, robot learning and world models.</p>
           <p class="about-connect">
             <a class="about-contact" href="https://github.com/gozhiyuan">github.com/gozhiyuan <span aria-hidden="true">↗</span></a>
             <a class="about-contact about-contact-ghost" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
@@ -51,16 +53,91 @@ description: "YuanPang builds machine learning systems from problem formulation 
   </ul>
 
   <nav class="about-jump" aria-label="On this page">
+    <a href="#skills"><span aria-hidden="true">./</span>skills</a>
     <a href="#series"><span aria-hidden="true">./</span>series</a>
-    <a href="#writing"><span aria-hidden="true">./</span>writing</a>
     <a href="#course-notes"><span aria-hidden="true">./</span>course-notes</a>
     <a href="#beyond-work"><span aria-hidden="true">./</span>beyond-work</a>
   </nav>
 
+  <section id="skills" class="about-section" aria-labelledby="about-skills-title">
+    <h2 id="about-skills-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Skills map</h2>
+    <p class="about-cmd about-cmd-inline" aria-hidden="true" data-reveal><span class="about-prompt">$</span> ls ~/skills</p>
+    <p class="about-section-intro" data-reveal>Six areas I work across, each with published posts as evidence. I read the source, work through the math, and trace what systems do on concrete examples.</p>
+    <div class="about-skills-grid">
+      <article id="modeling" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">01 · modeling/</p>
+        <h3>Model architecture</h3>
+        <p>I read model papers down to the tensors: attention variants, expert routing, and the hyperparameters that set quality and cost.</p>
+        <ul>
+          <li><a href="{% post_url 2025-03-01-deepseek-base-model %}#pytorch-example-of-moe-and-mla">DeepSeek’s MLA and MoE layers in PyTorch</a></li>
+          <li><a href="{% post_url 2025-08-02-stanford-llm-03 %}">LLM architectures and hyperparameters</a></li>
+          <li><a href="{% post_url 2025-08-03-stanford-llm-04 %}">How mixture-of-experts models route tokens</a></li>
+        </ul>
+      </article>
+      <article id="training" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">02 · training/</p>
+        <h3>Training LLMs from scratch</h3>
+        <p>I follow a language model from tokenizer to post-training: compute budgets, parallelism across GPUs, scaling laws, and RL for reasoning.</p>
+        <ul>
+          <li><a href="{% post_url 2025-05-04-stanford-llm-02 %}">Accounting for memory and FLOPs in training</a></li>
+          <li><a href="{% post_url 2025-09-06-stanford-llm-07 %}">Data, tensor, and pipeline parallelism</a></li>
+          <li><a href="{% post_url 2025-10-20-stanford-llm-17 %}">A worked example of the GRPO training loop</a></li>
+        </ul>
+      </article>
+      <article id="implementation" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">03 · kernels/</p>
+        <h3>Implementation and kernels</h3>
+        <p>I write the code behind the diagrams: an autodiff library, models in NumPy and PyTorch, and GPU kernels in Triton and CUDA.</p>
+        <ul>
+          <li><a href="{% post_url 2025-09-10-triton-introduction %}">A weighted-sum kernel in Triton, forward and backward</a></li>
+          <li><a href="{% post_url 2022-12-02-cmu-dlsys-18 %}">A Transformer in NumPy and PyTorch</a></li>
+          <li><a href="{% post_url 2022-10-30-cmu-dlsys-12 %}#gpu-cuda-implementation">A CUDA kernel, line by line</a></li>
+        </ul>
+      </article>
+      <article id="serving" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">04 · serving/</p>
+        <h3>LLM serving and infrastructure</h3>
+        <p>I trace inference engines request by request: scheduling, paged KV cache, prefix reuse, quantization, and multi-GPU execution.</p>
+        <ul>
+          <li><a href="{% post_url 2026-09-09-nanovllm-02 %}">Block tables and the KV cache in nano-vLLM</a></li>
+          <li><a href="{% post_url 2026-09-25-minisglang-03 %}">Radix-tree prefix reuse in Mini-SGLang</a></li>
+          <li><a href="{% post_url 2024-10-27-mit-tinyml-13 %}">Quantizing LLMs for deployment with SmoothQuant and AWQ</a></li>
+        </ul>
+      </article>
+      <article id="agents" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">05 · agents/</p>
+        <h3>Agent development</h3>
+        <p>I build the software around model calls: sandboxes, tool protocols, orchestration, and memory for long-running agents.</p>
+        <ul>
+          <li><a href="{% post_url 2026-05-23-harness-engineering-02 %}">Tools and protocols for agent harnesses</a></li>
+          <li><a href="{% post_url 2026-05-27-harness-engineering-04 %}">Context and memory for long-running agents</a></li>
+          <li><a href="{% post_url 2024-11-01-ucb-llm-agent-02 %}">LLM agents, from ReAct to long-term memory</a></li>
+        </ul>
+      </article>
+      <article id="robotics" class="about-card" data-reveal>
+        <p class="about-card-path" aria-hidden="true">06 · robotics/</p>
+        <h3>Robotics and world models</h3>
+        <p>I study how robots learn to act, from imitation learning and vision-language-action policies to world models that predict what an action will do.</p>
+        <ul>
+          <li><a href="{% post_url 2026-05-10-pi0-series-1 %}">π0’s flow-matching VLA architecture, in code</a></li>
+          <li><a href="{% post_url 2026-05-06-robot-learning-evolution %}#32-world-action-models-imagine-and-do">From imitation learning to world action models</a></li>
+          <li><a href="{% post_url 2025-05-03-cmu-robotics-intro-06 %}">Imitation learning from privileged teachers and diffusion models</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="about-exploration" data-reveal><strong><span aria-hidden="true">// </span>What I’m exploring now.</strong> Recursive self-improvement (RSI) asks whether AI systems can help produce more capable successors that can improve the next generation in turn. I’m interested in how independent evaluations could show that each cycle produces a real improvement.</p>
+  </section>
+
   <section id="series" class="about-section" aria-labelledby="about-series-title">
     <h2 id="about-series-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Deep-dive series</h2>
-    <p class="about-section-intro" data-reveal>Multi-part walkthroughs where I read the source of real systems and follow concrete requests through them.</p>
+    <p class="about-section-intro" data-reveal>Multi-part walkthroughs: a model family read paper by paper, two serving engines read source file by source file, and the harness around agents.</p>
     <div class="about-series-grid">
+      <a class="about-card about-series-card" href="{% post_url 2025-03-01-deepseek-base-model %}" data-reveal>
+        <span class="about-card-path" aria-hidden="true">models/deepseek</span>
+        <span class="about-card-title">DeepSeek, paper by paper</span>
+        <span class="about-card-text">Base models from scaling laws and DeepSeekMoE to V2’s latent attention and V3, then reasoning models through DeepSeekMath’s GRPO and R1.</span>
+        <span class="about-card-meta">{{ deepseek_parts.size }} parts <span aria-hidden="true">→</span></span>
+      </a>
       <a class="about-card about-series-card" href="{% post_url 2026-09-06-nanovllm-01 %}" data-reveal>
         <span class="about-card-path" aria-hidden="true">inference/nano-vllm</span>
         <span class="about-card-title">nano-vLLM, read step by step</span>
@@ -80,51 +157,6 @@ description: "YuanPang builds machine learning systems from problem formulation 
         <span class="about-card-meta">{{ harness_parts.size }} parts <span aria-hidden="true">→</span></span>
       </a>
     </div>
-  </section>
-
-  <section id="writing" class="about-section" aria-labelledby="about-writing-title">
-    <h2 id="about-writing-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Selected writing</h2>
-    <p class="about-section-intro" data-reveal>I read the source, work through the math, and trace what systems do on concrete examples. I’ve also written about <a href="{% post_url 2024-05-01-nlp-evaluation %}">choosing evaluation metrics for NLP tasks</a>.</p>
-    <div class="about-writing-grid">
-      <article id="inference" class="about-card" data-reveal>
-        <p class="about-card-path" aria-hidden="true">01 · serving</p>
-        <h3>Inside an inference engine</h3>
-        <p>I traced how two small serving engines schedule requests, manage cache memory, and distribute inference across GPUs.</p>
-        <ul>
-          <li><a href="{% post_url 2026-09-11-nanovllm-03 %}">nano-vLLM’s Qwen3 forward pass and tensor parallelism</a></li>
-          <li><a href="{% post_url 2026-11-01-minisglang-04 %}">Mini-SGLang’s attention, KV cache, and CUDA graphs</a></li>
-        </ul>
-      </article>
-      <article id="reinforcement-learning" class="about-card" data-reveal>
-        <p class="about-card-path" aria-hidden="true">02 · training</p>
-        <h3>Training and reinforcement learning</h3>
-        <p>My study notes cover LLM training, from partitioning work across accelerators to coordinating rollouts, rewards, and policy updates in reinforcement learning systems.</p>
-        <ul>
-          <li><a href="{% post_url 2025-09-06-stanford-llm-07 %}">Distributed training with data, tensor, and pipeline parallelism</a></li>
-          <li><a id="deepseek" href="{% post_url 2025-03-01-deepseek-reasoning-model %}">How DeepSeek-R1 uses reinforcement learning for reasoning</a></li>
-          <li><a href="{% post_url 2025-10-20-stanford-llm-17 %}">A worked example of the GRPO training loop</a></li>
-        </ul>
-      </article>
-      <article id="agents" class="about-card" data-reveal>
-        <p class="about-card-path" aria-hidden="true">03 · agents</p>
-        <h3>Agent development and coordination</h3>
-        <p>I write about the software around model calls, including tool interfaces, persistent state, and how multi-agent systems hand off work and verify results.</p>
-        <ul>
-          <li><a href="{% post_url 2026-05-25-harness-engineering-03 %}">Agent lifecycles and multi-agent orchestration</a></li>
-          <li><a href="{% post_url 2026-07-01-harness-engineering-05 %}">How long-running agent systems use memory and feedback</a></li>
-        </ul>
-      </article>
-      <article class="about-card" data-reveal>
-        <p class="about-card-path" aria-hidden="true">04 · multimodal</p>
-        <h3>Multimodal models and world models</h3>
-        <p>I study how systems connect language to perception and action. I’m especially interested in voice and video interfaces, and in world models that predict what might happen after an action.</p>
-        <ul>
-          <li><a href="{% post_url 2024-10-25-mit-tinyml-12 %}#-advanced-topics-multimodal-llms">How multimodal LLMs connect visual inputs and language</a></li>
-          <li><a href="{% post_url 2026-05-06-robot-learning-evolution %}">From imitation learning to world models in robotics</a></li>
-        </ul>
-      </article>
-    </div>
-    <p class="about-exploration" data-reveal><strong><span aria-hidden="true">// </span>What I’m exploring now.</strong> Recursive self-improvement (RSI) asks whether AI systems can help produce more capable successors that can improve the next generation in turn. I’m interested in how independent evaluations could show that each cycle produces a real improvement.</p>
   </section>
 
   <section id="course-notes" class="about-section" aria-labelledby="about-courses-title">

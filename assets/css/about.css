@@ -438,7 +438,7 @@ a.about-card:focus-visible {
 
 .about-series-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -475,19 +475,39 @@ a.about-series-card:hover .about-card-title {
   color: var(--a-green);
 }
 
-.about-writing-grid {
+.about-page .about-cmd-inline {
+  margin: -0.35rem 0 0.6rem;
+  color: var(--a-muted);
+}
+
+.about-skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
 
-.about-writing-grid h3 {
+.about-skills-grid .about-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-skills-grid .about-card > p:not(.about-card-path) {
+  margin: 0 0 0.85rem;
+  color: var(--a-muted);
+  font-size: 0.95rem;
+}
+
+.about-skills-grid .about-card ul {
+  margin-top: auto;
+}
+
+.about-skills-grid h3 {
   margin: 0 0 0.55rem;
   font-size: 1.15rem;
 }
 
-.about-writing-grid ul {
+.about-skills-grid ul {
   display: grid;
   gap: 0.5rem;
   margin: 0;
@@ -495,12 +515,12 @@ a.about-series-card:hover .about-card-title {
   list-style: none;
 }
 
-.about-writing-grid li {
+.about-skills-grid li {
   position: relative;
   padding-left: 1.2rem;
 }
 
-.about-writing-grid li::before {
+.about-skills-grid li::before {
   content: "›";
   position: absolute;
   left: 0.15rem;
@@ -619,8 +639,15 @@ a.about-series-card:hover .about-card-title {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 860px) {
-  .about-series-grid {
+@media (max-width: 960px) {
+  .about-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .about-series-grid,
+  .about-skills-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -634,10 +661,6 @@ a.about-series-card:hover .about-card-title {
     order: -1;
     width: 6.5rem;
     padding: 0.3rem;
-  }
-
-  .about-writing-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-stats {
