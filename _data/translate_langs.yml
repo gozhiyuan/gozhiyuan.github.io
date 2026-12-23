@@ -1,26 +1,23 @@
-# Translate languages
-# langs refer to https://cloud.google.com/translate/docs/languages
+# Languages offered by the header translate switch.
+# lang: a Google Translate language code
+#   (https://cloud.google.com/translate/docs/languages).
+# text: the label, written in that language so readers can find their own.
+# The entry matching the site `lang` (en) restores the original page.
 
 - lang: en
-  img: https://cdn.countryflags.com/thumbs/united-states-of-america/flag-400.png
   text: English
 
-- lang: fr
-  img: https://cdn.countryflags.com/thumbs/france/flag-400.png
-  text: French
-
 - lang: zh-CN
-  img: https://cdn.countryflags.com/thumbs/china/flag-400.png
-  text: Chinese(Simple)
+  text: 简体中文
+
+- lang: fr
+  text: Français
 
 - lang: ja
-  img: https://cdn.countryflags.com/thumbs/japan/flag-400.png
-  text: Japanese
+  text: 日本語
 
 - lang: ko
-  img: https://cdn.countryflags.com/thumbs/south-korea/flag-400.png
-  text: Korean
+  text: 한국어
 
 - lang: ru
-  img: https://cdn.countryflags.com/thumbs/russia/flag-400.png
-  text: Russian
+  text: Русский
