@@ -1,18 +1,21 @@
-<div id="click-to-top" class="click-to-top">
-  <i class="fa fa-arrow-up"></i>
-</div>
+<button type="button" id="click-to-top" class="click-to-top" aria-label="Back to top">
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</button>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 100) {
-        clickToTop.classList.add('show')
-      }else {
-        clickToTop.classList.remove('show')
-      }
-    });
+    const pageStart = document.querySelector('.site-brand-inner');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateVisibility() {
+      clickToTop.classList.toggle('show', window.scrollY > 100);
+    }
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility);
     clickToTop.addEventListener('click', () => {
-      window.smoothScrollTo(0);
+      pageStart.focus({ preventScroll: true });
+      window.smoothScrollTo(0, reducedMotion.matches ? 0 : undefined);
     });
   })();
 </script>

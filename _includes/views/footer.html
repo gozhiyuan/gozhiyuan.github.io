@@ -4,9 +4,10 @@
   <div class="wrapper">
     <div class="site-footer-inner">
         {%- assign currentYear = 'now' | date: "%Y" -%}
+        {%- assign copyright_author = page.author | default: site.author -%}
         {%- assign copyright = site.copyright
             | replace: '{currentYear}', currentYear
-            | replace: '{author}', site.author
+            | replace: '{author}', copyright_author
             | replace: '(c)', '&copy;'
             | replace: '(p)', '℗'
             | replace: '(cleft)', '<span class="copyleft">&copy;</span>'

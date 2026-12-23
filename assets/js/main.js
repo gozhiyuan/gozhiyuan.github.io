@@ -32,15 +32,22 @@ function smoothScrollTo(y, time) {
   time = time == undefined ? 500 : time;
 
   var scrollPos = getScrollPos();
+
+  for (var i = _scrollTimer.length - 1; i >= 0; i--) {
+    clearTimeout(_scrollTimer[i]);
+  }
+  _scrollTimer.length = 0;
+
+  if (time === 0) {
+    window.scrollTo(scrollPos.x, y);
+    return;
+  }
+
   var count = 60;
   var length = (y - scrollPos.y);
 
   function easeInOut(k) {
     return .5 * (Math.sin((k - .5) * Math.PI) + 1);
-  }
-
-  for (var i = _scrollTimer.length - 1; i >= 0; i--) {
-    clearTimeout(_scrollTimer[i]);
   }
 
   for (var i = 0; i <= count; i++) {

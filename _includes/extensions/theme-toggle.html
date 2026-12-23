@@ -1,5 +1,5 @@
 <div class="theme-toggle">
-  <input type="checkbox" id="theme-switch">
+  <input type="checkbox" id="theme-switch"{% if page.layout == 'about' %} aria-label="Dark theme"{% endif %}>
   <label for="theme-switch">
     <div class="toggle"></div>
     <div class="names">
