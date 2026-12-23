@@ -12,6 +12,6 @@
   "alternateName": {{ site.author_alternate_names | jsonify }},
   {%- endif %}
   "url": {{ '/about.html' | absolute_url | jsonify }},
-  "sameAs": ["https://github.com/gozhiyuan"]
+  "sameAs": [{{ "https://github.com/gozhiyuan" | jsonify }}{% if site.linkedin_url %}, {{ site.linkedin_url | jsonify }}{% endif %}]
 }
 </script>

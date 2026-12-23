@@ -1,6 +1,6 @@
-# Leon Pango’s Blog
+# Pango’s Blog
 
-This repository is the source for Leon Pango’s Blog, a static site on GitHub Pages
+This repository is the source for Pango’s Blog, a static site on GitHub Pages
 for learning notes and essays on AI, software, and related topics. It uses
 Jekyll with the YAT theme files in this repository. Base changes and pull
 requests on `main`.
@@ -67,9 +67,9 @@ change done or open a pull request, and say in the pull request that you did.
   a target (no `href=""`). If the post belongs to a course, add its lecture to
   `_data/about_courses.yml` (title, post filename without `.md`, takeaway).
 - [ ] **Names and scope.** In the post, About page, README, and other public
-  text, refer to the author as Leon Pango, or Pango for short. Never write
-  the surname Liu or the name Zhiyuan (the `gozhiyuan` handle inside URLs
-  is fine), and mention only work that is published on the site. The
+  text, refer to the author as Pango. Never write "Leon Pango", the
+  surname Liu, or the name Zhiyuan (the `gozhiyuan` handle inside URLs is
+  fine), and mention only work that is published on the site. The
   former name YuanPang stays only where it is deliberate: the
   `author_alternate_names` structured data, the one "former name" line on the
   About page, and the existing Unsplash and Pexels profile links.
