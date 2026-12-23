@@ -39,6 +39,40 @@ after changing `_config.yml`. See the [README development section](README.md#dev
   Use a site-root path such as `/assets/images/banners/home.jpeg` in `banner`
   front matter.
 
+## When you add a post
+
+Most of the About page updates itself when the site builds:
+
+- The post, lecture-note, and course-offering counters.
+- Series part counts and part-1 links. A post joins a series when its filename
+  contains the series' `match` text in `_data/about_series.yml`, for example
+  `_posts/2026-12-01-nanovllm-05.md` for nano-vLLM. Name new parts that way.
+- Course lecture lists, once the lecture is added to `_data/about_courses.yml`
+  (title, post filename without `.md`, takeaway).
+
+Update the About page by hand only for editorial changes:
+
+- **New series**: add an entry to `_data/about_series.yml` (`match`, `path`,
+  `title`, `text`), and revise the series intro in `about.html` if it no longer
+  describes the set.
+- **Stronger evidence for a skill area**: swap a link in that area's card in the
+  skills map in `about.html`. Keep two or three links per card and link with
+  `{% post_url ... %}`, so a mistyped filename fails the build.
+- **New skill area**: add a card with its own `id` to the skills map in
+  `about.html`, and update the "Six areas" intro.
+
+Touch `README.md` only for a new series or a new skill area. It cannot run
+Liquid on GitHub, so it links to the About page and part 1 of each series
+rather than listing posts. Its links must be live URLs on
+`https://gozhiyuan.github.io`: check each one against the built `_site/`.
+
+In the About page, README, and other public text, refer to the author only as
+YuanPang (the `gozhiyuan` handle inside URLs is fine), and mention only work
+that is published on the site.
+
+After any of these edits, build the site and check the About page headings,
+cards, and counts.
+
 ## Publication
 
 GitHub Pages publishes from the root of `main`. Get the repository owner's
