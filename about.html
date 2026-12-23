@@ -10,10 +10,6 @@ description: "YuanPang builds machine learning systems across the stack. Read de
 {%- for course in site.data.about_courses -%}
   {%- assign lecture_total = lecture_total | plus: course.lectures.size -%}
 {%- endfor -%}
-{%- assign nanovllm_parts = site.posts | where_exp: "p", "p.path contains '-nanovllm-'" -%}
-{%- assign minisglang_parts = site.posts | where_exp: "p", "p.path contains '-minisglang-'" -%}
-{%- assign deepseek_parts = site.posts | where_exp: "p", "p.path contains '-deepseek-'" -%}
-{%- assign harness_parts = site.posts | where_exp: "p", "p.path contains '-harness-engineering-'" -%}
 
 <div class="about-page">
   <section class="about-hero" aria-labelledby="about-name">
@@ -132,30 +128,18 @@ description: "YuanPang builds machine learning systems across the stack. Read de
     <h2 id="about-series-title" data-reveal><span class="about-h-prefix" aria-hidden="true">##</span> Deep-dive series</h2>
     <p class="about-section-intro" data-reveal>Multi-part walkthroughs: a model family read paper by paper, two serving engines read source file by source file, and the harness around agents.</p>
     <div class="about-series-grid">
-      <a class="about-card about-series-card" href="{% post_url 2025-03-01-deepseek-base-model %}" data-reveal>
-        <span class="about-card-path" aria-hidden="true">models/deepseek</span>
-        <span class="about-card-title">DeepSeek, paper by paper</span>
-        <span class="about-card-text">Base models from scaling laws and DeepSeekMoE to V2’s latent attention and V3, then reasoning models through DeepSeekMath’s GRPO and R1.</span>
-        <span class="about-card-meta">{{ deepseek_parts.size }} parts <span aria-hidden="true">→</span></span>
+      {%- comment -%} Cards come from _data/about_series.yml; part counts and first-post links come from _posts filenames. {%- endcomment -%}
+      {% for series in site.data.about_series %}
+      {%- assign parts = site.posts | where_exp: "p", "p.path contains series.match" | sort: "path" -%}
+      {%- if parts.size > 0 %}
+      <a class="about-card about-series-card" href="{{ parts.first.url | relative_url }}" data-reveal>
+        <span class="about-card-path" aria-hidden="true">{{ series.path | escape }}</span>
+        <span class="about-card-title">{{ series.title | escape }}</span>
+        <span class="about-card-text">{{ series.text | escape }}</span>
+        <span class="about-card-meta">{{ parts.size }} parts <span aria-hidden="true">→</span></span>
       </a>
-      <a class="about-card about-series-card" href="{% post_url 2026-09-06-nanovllm-01 %}" data-reveal>
-        <span class="about-card-path" aria-hidden="true">inference/nano-vllm</span>
-        <span class="about-card-title">nano-vLLM, read step by step</span>
-        <span class="about-card-text">The scheduler, KV-cache blocks, the Qwen3 forward pass, and tensor parallelism in a small offline engine.</span>
-        <span class="about-card-meta">{{ nanovllm_parts.size }} parts <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="about-card about-series-card" href="{% post_url 2026-09-12-minisglang-01 %}" data-reveal>
-        <span class="about-card-path" aria-hidden="true">inference/mini-sglang</span>
-        <span class="about-card-title">Mini-SGLang, one request’s journey</span>
-        <span class="about-card-text">From an HTTP request through scheduling, cache management, attention, and CUDA graph replay.</span>
-        <span class="about-card-meta">{{ minisglang_parts.size }} parts <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="about-card about-series-card" href="{% post_url 2026-05-23-harness-engineering-01 %}" data-reveal>
-        <span class="about-card-path" aria-hidden="true">agents/harness-engineering</span>
-        <span class="about-card-title">Agent harness engineering</span>
-        <span class="about-card-text">Sandboxes, agent lifecycles, multi-agent orchestration, memory, and feedback for long-running agents.</span>
-        <span class="about-card-meta">{{ harness_parts.size }} parts <span aria-hidden="true">→</span></span>
-      </a>
+      {%- endif %}
+      {% endfor %}
     </div>
   </section>
 
@@ -175,7 +159,7 @@ description: "YuanPang builds machine learning systems across the stack. Read de
           <ul class="about-lectures">
             {% for lecture in course.lectures %}
             {% assign source_path = lecture.post | prepend: '_posts/' | append: '.md' %}
-            {% assign source = site.posts | find: 'path', source_path %}
+            {% assign source = site.posts | where: 'path', source_path | first %}
             <li>
               <a href="{{ source.url | relative_url }}{% if lecture.anchor %}#{{ lecture.anchor | escape }}{% endif %}">{{ lecture.title | escape }}</a>
               <p>{{ lecture.takeaway | escape }}</p>
@@ -184,7 +168,7 @@ description: "YuanPang builds machine learning systems across the stack. Read de
           </ul>
           {% if course.related_post %}
           {% assign related_path = course.related_post | prepend: '_posts/' | append: '.md' %}
-          {% assign related = site.posts | find: 'path', related_path %}
+          {% assign related = site.posts | where: 'path', related_path | first %}
           <p class="about-course-related">Assignment walkthrough <a href="{{ related.url | relative_url }}">{{ course.related_title | escape }}</a></p>
           {% endif %}
         </div>
