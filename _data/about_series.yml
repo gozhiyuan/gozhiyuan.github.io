@@ -1,0 +1,25 @@
+# Deep-dive series cards on the About page (about.html, #series).
+#
+# Each card counts and links its posts automatically: a post belongs to the
+# series when its filename under _posts/ contains `match`. The card links to
+# the first matching post by filename (date, then slug), and shows the number
+# of matching posts as "N parts". A new part of an existing series needs no
+# edit here, as long as its filename contains `match`.
+#
+# Add an entry only for a new series. Cards render in this order.
+- match: "-deepseek-"
+  path: models/deepseek
+  title: DeepSeek, paper by paper
+  text: Base models from scaling laws and DeepSeekMoE to V2’s latent attention and V3, then reasoning models through DeepSeekMath’s GRPO and R1.
+- match: "-nanovllm-"
+  path: inference/nano-vllm
+  title: nano-vLLM, read step by step
+  text: The scheduler, KV-cache blocks, the Qwen3 forward pass, and tensor parallelism in a small offline engine.
+- match: "-minisglang-"
+  path: inference/mini-sglang
+  title: Mini-SGLang, one request’s journey
+  text: From an HTTP request through scheduling, cache management, attention, and CUDA graph replay.
+- match: "-harness-engineering-"
+  path: agents/harness-engineering
+  title: Agent harness engineering
+  text: Sandboxes, agent lifecycles, multi-agent orchestration, memory, and feedback for long-running agents.
